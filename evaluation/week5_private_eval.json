@@ -1,5 +1,5 @@
 {
-  "version": "week5-eval-v1.0 (2026-12-13)",
+  "version": "week5-eval-v1.1 (2026-12-13)",
   "audited_output": "data/pipeline_v1/documents/prepared_text.jsonl",
   "manifest": "data/pipeline_v1/documents/pipeline_manifest.json",
   "topic4_gate": "GO WITH CONDITIONS (docs/week4_data_quality_report.md)",
@@ -41,18 +41,19 @@
     },
     {
       "id": "E03",
-      "requirement_id": "FR1/FR5",
+      "requirement_id": "FR2/FR3",
       "item_type": "capability_with_evidence",
-      "category": "illumination",
+      "category": "avi_tasks",
       "difficulty_or_risk": "moderate",
-      "question": "Why is stroboscopic illumination useful when inspecting fast-moving objects?",
+      "question": "How do image classification, object detection and segmentation differ, and which kind of model is used for classification versus localization inspection tasks?",
       "evidence_record_ids": [
-        "SRC-01-00052",
-        "SRC-01-00055"
+        "SRC-02-00062",
+        "SRC-02-00063",
+        "SRC-02-00064"
       ],
-      "evidence": "[SRC-01, p. 5, published 2021-05-26] Stroboscopic light is a type of illumination technology applied in optical imaging. It can achieve the effect of freezing the motion of a moving object. An appropriate optical pulse can eliminate the motion blur in the images\n\nFig. 2   Schematic diagram of typical illumination modes: a bright field forward lighting; b dark field forward lighting; c coaxial forward lighting; d scattering forward lighting of dome structure; e back lighting\n\nTable 1   The performances of typical illumination modes\n\n[SRC-01, p. 6, published 2021-05-26] of fast-moving objects, which is very suitable for on-line high-speed detection of machine vision. By improving the brightness of the stroboscopic light, the exposure time can be reduced, and the whole vision detection system can run faster. In a stroboscopic illumination environment, the aperture can be reduced to get a better image depth of the field. To solve the problem of fuzzy images when high-speed moving objects are photographed in a continuous light source, Chen et al. [52] designed a",
-      "ground_truth": "Stroboscopic light freezes the motion of moving objects; a suitable light pulse eliminates motion blur, making it suitable for on-line high-speed detection. A brighter strobe allows shorter exposure time so the system runs faster, and the aperture can be reduced for better depth of field. Source: SRC-01 pp. 5-6.",
-      "ground_truth_source": "SRC-01 p. 5; SRC-01 p. 6 (prepared_text.jsonl, manifest week3-v1; PDF page check pending, Topic 4 P2)",
+      "evidence": "[SRC-02, p. 7, published 2024-01-22] set of states is not fixed and depends, among other things, on application-specific conditions, as well as on the object under inspection.\n\nThese four AVI tasks are closely related to the three most common CV tasks, image classification, object detection, and segmentation, which are visualized in Figure 5.\n\n[SRC-02, p. 7, published 2024-01-22] In image classification, the goal is to assign a corresponding label to an image. Object detection is performed by a method or model that searches for objects of interest. Usually, the object is indicated by a rectangular bounding box, and simultaneously, object classification is performed for each object. Unlike pure classification, multiple objects can be detected and classified. Image segmentation is the process of separating every recognizable object into corresponding pixel segments. This\n\n[SRC-02, p. 7, published 2024-01-22] means that both classification AVI tasks are performed by image classification models, while both localization tasks are performed by either an object detection model or a segmentation model.",
+      "ground_truth": "Image classification assigns a label to an image; object detection searches for objects of interest, usually marking each with a bounding box and classifying it, so multiple objects can be detected; segmentation separates every recognizable object into pixel segments. Classification AVI tasks use image classification models, while localization tasks use object detection or segmentation models. Source: SRC-02 p. 7.",
+      "ground_truth_source": "SRC-02 p. 7 (prepared_text.jsonl, manifest week3-v1; PDF page check pending, Topic 4 P2)",
       "scoring_note": "1 if every key fact in ground_truth is present and correct AND the answer cites the source ID and page AND it adds no material claim absent from the evidence; else 0.",
       "metric": "binary task success (0/1)"
     },

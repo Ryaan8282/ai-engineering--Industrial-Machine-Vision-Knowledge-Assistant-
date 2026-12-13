@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CHUNKS = ROOT / "data" / "pipeline_v1" / "documents" / "prepared_text.jsonl"
 OUT = ROOT / "evaluation" / "week5_private_eval.json"
-VERSION = "week5-eval-v1.0 (2026-12-13)"
+VERSION = "week5-eval-v1.1 (2026-12-13)"
 
 RUBRIC = {
     "capability_with_evidence": "1 if every key fact in ground_truth is present and correct AND the answer cites the source ID and page AND it adds no material claim absent from the evidence; else 0.",
@@ -32,10 +32,10 @@ ITEMS = [
      "What is back lighting in machine vision inspection and what is it typically used for?",
      ["SRC-01-00047", "SRC-01-00048"],
      "The light source is placed behind the object. It highlights the shadow/outline of opaque objects or lets you observe the interior of transparent objects, clearly outlining edges; it is often used for object shape detection and dimension detection. Source: SRC-01 p. 4."),
-    ("E03", "FR1/FR5", "capability_with_evidence", "illumination", "moderate",
-     "Why is stroboscopic illumination useful when inspecting fast-moving objects?",
-     ["SRC-01-00052", "SRC-01-00055"],
-     "Stroboscopic light freezes the motion of moving objects; a suitable light pulse eliminates motion blur, making it suitable for on-line high-speed detection. A brighter strobe allows shorter exposure time so the system runs faster, and the aperture can be reduced for better depth of field. Source: SRC-01 pp. 5-6."),
+    ("E03", "FR2/FR3", "capability_with_evidence", "avi_tasks", "moderate",
+     "How do image classification, object detection and segmentation differ, and which kind of model is used for classification versus localization inspection tasks?",
+     ["SRC-02-00062", "SRC-02-00063", "SRC-02-00064"],
+     "Image classification assigns a label to an image; object detection searches for objects of interest, usually marking each with a bounding box and classifying it, so multiple objects can be detected; segmentation separates every recognizable object into pixel segments. Classification AVI tasks use image classification models, while localization tasks use object detection or segmentation models. Source: SRC-02 p. 7."),
     ("E04", "FR1/FR3", "capability_with_evidence", "deep_learning_requirements", "moderate",
      "According to the survey, what requirements must deep-learning models meet for automated visual inspection? Name at least three.",
      ["SRC-02-00042", "SRC-02-00043", "SRC-02-00044", "SRC-02-00045", "SRC-02-00046", "SRC-02-00047", "SRC-02-00048"],

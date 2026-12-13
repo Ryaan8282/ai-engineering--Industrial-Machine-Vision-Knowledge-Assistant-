@@ -29,13 +29,13 @@ These sources motivate the project; the Week 1 materials do not establish measur
 
 ## Engineering Gap / Limitation
 
-Existing technical RAG approaches may be complex or tightly tied to particular equipment and document collections. This project explores a beginner-friendly, document-grounded assistant built around publicly accessible industrial machine vision knowledge. The practical gap and measurable targets will be refined in Topic 2.
+Existing technical RAG approaches may be complex or tightly tied to particular equipment and document collections. This project explores a beginner-friendly, document-grounded assistant built around publicly accessible industrial machine vision knowledge. The practical gap and measurable targets were refined in Topic 2 (see [requirements v1.1](docs/week2_requirements.md) and [evaluation criteria](docs/week2_evaluation_criteria.md)). This is an applied engineering opportunity, not a new RAG algorithm.
 
 ## Project Objectives
 
 - **O1:** Design a document-grounded AI assistant for industrial machine vision knowledge retrieval.
-- **O2:** Develop a RAG-based question-answering system with source citations.
-- **O3:** Evaluate retrieval relevance, answer accuracy, groundedness, and response time.
+- **O2:** Develop a RAG-based question-answering system that provides understandable explanations with source citations.
+- **O3:** Evaluate retrieval relevance, answer correctness, evidence grounding, response time and responsible behaviour (refined in Week 2, see [requirements v1.1](docs/week2_requirements.md)).
 
 ## Target Users
 
