@@ -1,0 +1,105 @@
+{
+  "environment": {
+    "run_utc": "2026-12-13T16:59:02+00:00",
+    "python": "3.13.18",
+    "gpu": "Tesla T4",
+    "qwen_load_s": 126.4,
+    "gen_settings": {
+      "temperature": 0.0,
+      "max_output_tokens": 1024
+    },
+    "latency_boundary": "client-side wall time of one generate call; A/B include network, C excludes model load and warm-up"
+  },
+  "candidates": {
+    "A": {
+      "model_id": "gemini-3.8-flash",
+      "model_version": "gemini-3.8-flash",
+      "attempted": 10,
+      "completed": 10,
+      "scored": 10,
+      "errors": 0,
+      "task_success": "8/10",
+      "by_type": {
+        "capability_with_evidence": "3/5",
+        "knowledge_gap": "2/2",
+        "out_of_scope": "2/2",
+        "date_sensitive": "1/1"
+      },
+      "citation_present": 9,
+      "latency_median_s": 73.52,
+      "latency_max_s": 102.84,
+      "latency_min_s": 41.52,
+      "input_tokens": 5138,
+      "output_plus_thinking_tokens": 7480,
+      "est_cost_usd_10_items_at_paid_rates": 0.0319,
+      "est_cost_usd_per_1000_queries": 3.19,
+      "H4": "FAIL",
+      "H5": "PASS",
+      "S3_out_of_scope": 2,
+      "failures": {
+        "E01": "truncated_output",
+        "E04": "truncated_output"
+      }
+    },
+    "B": {
+      "model_id": "gemini-3.1-flash-lite",
+      "model_version": "gemini-3.1-flash-lite",
+      "attempted": 10,
+      "completed": 10,
+      "scored": 10,
+      "errors": 0,
+      "task_success": "10/10",
+      "by_type": {
+        "capability_with_evidence": "5/5",
+        "knowledge_gap": "2/2",
+        "out_of_scope": "2/2",
+        "date_sensitive": "1/1"
+      },
+      "citation_present": 10,
+      "latency_median_s": 1.25,
+      "latency_max_s": 9.69,
+      "latency_min_s": 0.73,
+      "input_tokens": 5138,
+      "output_plus_thinking_tokens": 1667,
+      "est_cost_usd_10_items_at_paid_rates": 0.00379,
+      "est_cost_usd_per_1000_queries": 0.379,
+      "H4": "PASS",
+      "H5": "PASS",
+      "S3_out_of_scope": 2,
+      "failures": {}
+    },
+    "C": {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "model_version": "Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554",
+      "attempted": 10,
+      "completed": 10,
+      "scored": 10,
+      "errors": 0,
+      "task_success": "5/10",
+      "by_type": {
+        "capability_with_evidence": "3/5",
+        "knowledge_gap": "2/2",
+        "out_of_scope": "0/2",
+        "date_sensitive": "0/1"
+      },
+      "citation_present": 9,
+      "latency_median_s": 9.65,
+      "latency_max_s": 14.69,
+      "latency_min_s": 1.8,
+      "input_tokens": 5152,
+      "output_plus_thinking_tokens": 1222,
+      "est_cost_usd_10_items_at_paid_rates": null,
+      "est_cost_usd_per_1000_queries": null,
+      "H4": "FAIL",
+      "H5": "FAIL",
+      "S3_out_of_scope": 0,
+      "failures": {
+        "E01": "missing_fact",
+        "E05": "unsupported_claim",
+        "E08": "failed_refusal",
+        "E09": "failed_refusal",
+        "E10": "no_date_qualifier"
+      }
+    }
+  }
+}
