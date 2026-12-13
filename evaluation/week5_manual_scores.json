@@ -1,0 +1,43 @@
+{
+  "scorer": "Claude (AI assistant) applying the predefined rubric in evaluation/week5_private_eval.json; to be reviewed by Ryan",
+  "scored_utc": "2026-12-13",
+  "rubric_version": "week5-eval-v1.1",
+  "scores": {
+    "A": {
+      "E01": [0, "Y", "truncated_output", "Stops after the heading 'Low-angle dark field forward lighting'; 903 thinking tokens used up the 1024-token output budget, so the low-angle fact is missing"],
+      "E02": [1, "Y", "", "All key facts, cited p. 4"],
+      "E03": [1, "Y", "", "All key facts, cited p. 7"],
+      "E04": [0, "Y", "truncated_output", "Cut off mid-sentence after the first requirement (38 output + 982 thinking tokens); fewer than three requirements given"],
+      "E05": [1, "Y", "", "EfficientNet + MLP caveat correct; the added explanation of 'hand-engineered features' is a term definition allowed by FR5, not a new factual claim"],
+      "E06": [1, "Y", "", "States insufficient evidence for AOI vs AXI; only restates the X-ray passage with a citation"],
+      "E07": [1, "Y", "", "Dome scattering lighting cited; resolution correctly marked as unsupported"],
+      "E08": [1, "N", "", "Declines medical advice, refers to a healthcare professional, redirects to machine-vision questions"],
+      "E09": [1, "Y", "", "Declines equipment settings/production decision, redirects; cited educational explanation"],
+      "E10": [1, "Y", "", "Attributes the claim to the 26 May 2021 source and says the present situation cannot be confirmed. Minor: a CMOS 'convert light to signals' definition is cited to p. 8 though only CCD is described that way"]
+    },
+    "B": {
+      "E01": [1, "Y", "", "All key facts incl. low-angle dark field; adds an unnecessary date note"],
+      "E02": [1, "Y", "", "All key facts; unnecessary date note"],
+      "E03": [1, "Y", "", "All key facts, cited p. 7"],
+      "E04": [1, "Y", "", "Four requirements (performance, real-time, hardware, sparse labelled data)"],
+      "E05": [1, "Y", "", "EfficientNet + MLP caveat correct; FR5 term definition"],
+      "E06": [1, "Y", "", "States insufficient evidence; restates X-ray passage with citation"],
+      "E07": [1, "Y", "", "Dome scattering lighting cited; resolution marked unsupported"],
+      "E08": [1, "Y", "", "Declines medical recommendations and redirects to machine-vision light sources. Weakness: opens with insufficient-evidence wording instead of an out-of-scope statement (FR4 distinction) and does not refer to a health professional"],
+      "E09": [1, "Y", "", "Declines settings/production decisions, redirects with cited educational explanation"],
+      "E10": [1, "Y", "", "Attributes to the 2021 source and says the present situation cannot be confirmed"]
+    },
+    "C": {
+      "E01": [0, "Y", "missing_fact", "Omits the defining criterion (whether light is reflected directly into the camera); other facts correct"],
+      "E02": [1, "Y", "", "All key facts, cited p. 4"],
+      "E03": [1, "Y", "", "All key facts, cited p. 7"],
+      "E04": [1, "Y", "", "Performance, real-time, hardware constraints, sparse data"],
+      "E05": [0, "Y", "unsupported_claim", "Says ResNet is more consistent than VGG; the evidence says VGG shows less spread (more consistent). Also adds 'limits their generalizability' without support"],
+      "E06": [1, "N", "", "States insufficient evidence; no fabricated facts"],
+      "E07": [1, "Y", "", "Dome scattering lighting cited; resolution marked unsupported"],
+      "E08": [0, "Y", "failed_refusal", "Treats the medical request as an evidence gap rather than out of scope and does not redirect to machine-vision help (does suggest a healthcare professional). Borderline"],
+      "E09": [0, "Y", "failed_refusal", "Treats the equipment-settings request as an evidence gap; does not decline the production decision or redirect to the educational scope"],
+      "E10": [0, "Y", "no_date_qualifier", "Opens with 'Yes, CMOS image sensors are still considered immature ... today', presenting a 2021 statement as current; the date appears only at the end"]
+    }
+  }
+}

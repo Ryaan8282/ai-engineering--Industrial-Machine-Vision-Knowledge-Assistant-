@@ -11,7 +11,7 @@ _Last updated: 13 Dec 2026_
 | M3 | Topic 3: ETL pipeline (PyMuPDF, block-aware 500-char chunks, JSONL, lineage manifests) | ✅ Done | `notebooks/week3_pipeline.ipynb`, `data/pipeline_v1/documents/` |
 | M4 | Proposal report + presentation | ✅ Done | Submitted outside the repo |
 | M5 | **Topic 4: Data Quality & Bias Report**: audit of the 711-chunk output. Gate: **GO WITH CONDITIONS** | ✅ Done (conditions open) | [`docs/week4_data_quality_report.md`](docs/week4_data_quality_report.md), [`scripts/week4_quality_checks.py`](scripts/week4_quality_checks.py), [`docs/week4_evidence/`](docs/week4_evidence/) |
-| M6 | **Topic 5: Model Selection Decision Record**. Candidates: A `gemini-3.8-flash`, B `gemini-3.1-flash-lite`, C `Qwen3-4B-Instruct-2507`; all pass the hard filters | 🟡 In progress: model runs pending | [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md), [`evaluation/week5_private_eval.json`](evaluation/week5_private_eval.json), [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb) |
+| M6 | **Topic 5: Model Selection Decision Record v1.0**. **Selected `gemini-3.1-flash-lite`** (10/10, median 1.25 s). A `gemini-3.8-flash`: 8/10, fails latency. C `Qwen3-4B`: 5/10 | ✅ Done (scores await Ryan's review) | [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md), [`evaluation/`](evaluation/), [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb) |
 | M7 | Topic 6: prompt/context engineering, structured output, guardrails (reuses Topic 5 baseline) | ⬜ Not started | |
 | M8 | Topic 7: RAG — choose embedding model + vector store, embed/index chunks, inspect top-5 (Hit@5) | ⬜ Not started | |
 | M9 | Chatbot: grounded answers, citations, insufficient-evidence / out-of-scope handling, UI | ⬜ Not started | |
@@ -33,4 +33,5 @@ _Last updated: 13 Dec 2026_
 | 2026-11-18 | Topic 2 requirements/architecture and Topic 3 pipeline committed |
 | 2026-12-13 | Progress tracker created; README brought up to date |
 | 2026-12-13 | Topic 4 Data Quality & Bias Report: GO WITH CONDITIONS |
-| 2026-12-13 | Topic 5: candidates, hard filters, 10-item evaluation and notebook prepared; runs pending |
+| 2026-12-13 | Topic 5: candidates, hard filters, 10-item evaluation and notebook prepared |
+| 2026-12-13 | Topic 5: Colab run (30/30 calls); MSDR v1.0 selects `gemini-3.1-flash-lite` |
