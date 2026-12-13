@@ -21,7 +21,7 @@ _Last updated: 13 Dec 2026_
 | M13 | Verify pipeline rerun in Colab | ⬜ Not started | |
 
 ## Open issues
-- **Week 3 Colab rerun:** not yet verified. Neither are the Part B files in `data/processed/`, which are git-ignored.
+- **Week 3 Colab rerun:** not yet verified (it needs the source PDFs).
 - **Topic 5 scores:** still need Ryan's review.
 - **Chunk count:** the committed manifest says **711** (SRC-01 380, SRC-02 331), while the Week 3 docs and proposal say **663**. Rerun the pipeline on the PDFs to settle it (Topic 4 condition P2).
 - **Non-content chunks:** 256 of 711 chunks (36%) are reference lists or back matter. Tag and exclude them before indexing (Topic 4 condition P1).

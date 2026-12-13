@@ -17,6 +17,5 @@ venv/
 Thumbs.db
 .vscode/
 
-# Dataset caches and large generated outputs (review before publishing)
+# Source PDFs stay local. data/processed/ (Topic 3 Part B, CC BY text, reviewed in Topic 4) is committed.
 data/raw/
-data/processed/
