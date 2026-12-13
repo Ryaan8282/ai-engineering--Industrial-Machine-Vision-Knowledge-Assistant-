@@ -4,7 +4,39 @@
 
 ## Project Status
 
-**AI Engineering semester project: Topic 5 (model selection) complete.** Topics 1–3 (scope, requirements, architecture and data pipeline) are documented and committed. The Topic 4 audit gave the prepared data a **GO WITH CONDITIONS** decision. In Topic 5, **`gemini-3.1-flash-lite`** (Gemini API) was selected as the language model service after a 10-item mini evaluation of three candidates. The full RAG application has **not yet been built or evaluated end to end**. See [PROGRESS.md](PROGRESS.md) for the milestone tracker.
+**AI Engineering semester project, last updated 13 December 2026. Topics 1–5 are complete; Topic 6 is next.**
+
+- Topics 1–3 (scope, requirements, architecture and data pipeline) are documented and committed.
+- The Topic 4 audit gave the prepared data a **GO WITH CONDITIONS** decision.
+- In Topic 5, **`gemini-3.1-flash-lite`** (Gemini API) was selected as the language model service.
+
+The full RAG application has **not yet been built or evaluated end to end**. The detailed milestone tracker is in [PROGRESS.md](PROGRESS.md).
+
+## Progress at a Glance
+
+| Week / Topic | Focus | Required deliverables | Status |
+| --- | --- | --- | --- |
+| 1 | AI system observation, system map, project scope | ✅ [Observation sheet](docs/week1_observation_sheet.md) · ✅ [System map](docs/week1_system_map.png) · ✅ [Project scope](docs/week1_project_scope.md) · ✅ README | ✅ Done |
+| 2 | Requirements, evaluation criteria, V1 architecture | ✅ [Requirements v1.1](docs/week2_requirements.md) · ✅ [Evaluation criteria](docs/week2_evaluation_criteria.md) · ✅ [Architecture + ADR-01 to ADR-04](docs/week2_architecture_decisions.md) · ✅ [Architecture diagram](docs/week2_architecture_v1.png) ([.drawio](docs/week2_architecture_v1.drawio)) · ✅ [Source inventory](docs/week2_source_inventory.md) | ✅ Done |
+| 3 | Data ingestion, processing, validation, lineage | ✅ [Pipeline notebook](notebooks/week3_pipeline.ipynb) · ✅ [Data inventory](docs/week3_data_inventory.md) · ✅ [Pipeline decisions](docs/week3_pipeline_decisions.md) · ✅ [Pipeline diagram](docs/week3_pipeline_diagram.png) ([.drawio](docs/week3_pipeline_diagram.drawio)) · ✅ [Part C output + manifest](data/pipeline_v1/documents/) · ✅ [Part B output](data/processed/) + [manifest](data/week3_manifest.json) | ✅ Done locally · ⚠️ Colab rerun not verified |
+| 4 | Data quality and responsible data practices | ✅ [Data Quality & Bias Report](docs/week4_data_quality_report.md) (8 sections) · ✅ [Check script](scripts/week4_quality_checks.py) · ✅ [Evidence](docs/week4_evidence/) · ✅ README gate + actions · ✅ PDF for e-learning (submitted separately) | ✅ Done: **GO WITH CONDITIONS** |
+| 5 | Model selection (build / buy / adopt / adapt) | ✅ [MSDR v1.0](docs/week5_model_selection_decision_record.md) (10 sections) · ✅ [10-item private evaluation](evaluation/week5_private_eval.json) · ✅ [Results CSV](evaluation/week5_evaluation_results.csv) · ✅ [Executed notebook](notebooks/week5_model_selection.ipynb) · ✅ [Raw outputs](evaluation/week5_raw_outputs.jsonl) and [scores](evaluation/week5_manual_scores.json) · ✅ PDF for e-learning (submitted separately) | ✅ Done: **selected `gemini-3.1-flash-lite`** · ⚠️ scores await owner review |
+| 6 | Prompt/context engineering and guardrails | Reuse the Topic 5 baseline | ⏳ Not started |
+| 7 | RAG: embeddings, vector store, retrieval (Hit@5) | Needs the Topic 4 non-content filter first | ⏳ Not started |
+| 8 | Formal system evaluation (40 / 20 / 10 / 10 sets, NFR1–4, RAI1–3) | — | ⏳ Not started |
+
+The Week 1 ChatGPT observation and system map are **Topic 1 group exercises**. They are not the architecture of this assistant.
+
+### Open actions
+
+| # | Action | From | Needed before |
+| --- | --- | --- | --- |
+| 1 | Rerun the Week 3 pipeline on the source PDFs and settle the chunk count: 711 in the committed manifest vs 663 in the Week 3 docs and proposal | Topic 4 (P2) | Topic 7 |
+| 2 | Spot-check sampled chunks against the original PDF pages (accuracy is Not Verified) | Topic 4 (P2) | Topic 7 |
+| 3 | Tag bibliography and back-matter chunks (36%) and exclude them from the index | Topic 4 (P1) | Topic 7 |
+| 4 | Verify the Week 3 pipeline in Colab | Topic 3 | Topic 7 |
+| 5 | Review the Topic 5 rubric scores in [`week5_manual_scores.json`](evaluation/week5_manual_scores.json) | Topic 5 | Topic 6 |
+| 6 | Topic 6 prompt fixes: date caveats only for questions about currentness; distinct wording for out-of-scope vs insufficient-evidence answers (FR4); ADR-02 scope screen; structured citations (ADR-03) | Topic 5 | Topic 6 |
 
 ## Problem Statement
 
@@ -58,23 +90,7 @@ The Week 1 candidates from Cognex and National Instruments were not adopted. The
 - **Incorrect citations:** Evaluate whether cited sources really support generated claims.
 - **Outdated information:** Track source publication dates and plan for knowledge-base updates.
 
-## Week 1 Deliverables
-
-- [Group observation sheet — ChatGPT](docs/week1_observation_sheet.md)
-- [Conceptual AI system map — ChatGPT](docs/week1_system_map.png)
-- [Individual project scope](docs/week1_project_scope.md)
-
-The ChatGPT observation and system map are **Topic 1 group exercises**, not the architecture of the proposed industrial knowledge assistant.
-
-## Weekly Progress
-
-| Week | Focus | Deliverables | Status |
-| --- | --- | --- | --- |
-| 1 | AI system observation, conceptual system map, and semester project scope | [Observation sheet](docs/week1_observation_sheet.md), [system map](docs/week1_system_map.png), [project scope](docs/week1_project_scope.md) | Done |
-| 2 | Requirements, evaluation criteria, and V1 architecture | [Requirements v1.1](docs/week2_requirements.md), [evaluation criteria](docs/week2_evaluation_criteria.md), [architecture and ADR-01 to ADR-04](docs/week2_architecture_decisions.md), [source inventory](docs/week2_source_inventory.md) | Done |
-| 3 | Data ingestion, processing, validation, and lineage | [Pipeline notebook](notebooks/week3_pipeline.ipynb), [data inventory](docs/week3_data_inventory.md), [pipeline decisions](docs/week3_pipeline_decisions.md), [prepared JSONL and manifest](data/pipeline_v1/documents/) | Done locally. Colab rerun not verified |
-| 4 | Data quality and responsible data practices | [Data Quality & Bias Report](docs/week4_data_quality_report.md), [check script](scripts/week4_quality_checks.py), [evidence](docs/week4_evidence/) | Done: **GO WITH CONDITIONS** |
-| 5 | Model selection (build / buy / adopt / adapt) | [Model Selection Decision Record v1.0](docs/week5_model_selection_decision_record.md), [10-item private evaluation](evaluation/week5_private_eval.json), [results](evaluation/week5_evaluation_results.csv), [executed notebook](notebooks/week5_model_selection.ipynb) | Done: **selected `gemini-3.1-flash-lite`** |
+## Decision Details
 
 ### Topic 4 quality gate: GO WITH CONDITIONS
 
@@ -104,8 +120,19 @@ The scores come from a single reviewer and await Ryan's review. Open actions for
 - Add the ADR-02 scope screen.
 - Add automated citation checks (ADR-03).
 
+## Repository Structure
+
+```
+docs/            weekly lab reports, diagrams, ADRs (week1_* … week5_*), Topic 4 evidence
+data/            processed/ + week3_manifest.json (Part B) and pipeline_v1/documents/ (Part C JSONL output + manifest)
+notebooks/       week3_pipeline.ipynb (ETL), week5_model_selection.ipynb (executed model evaluation)
+scripts/         week4_quality_checks.py, week5_build_eval.py, week5_summarise.py (standard library only)
+evaluation/      Topic 5 private evaluation spec, raw outputs, scores, results and summary
+PROGRESS.md      milestone tracker
+```
+
 ## Repository Notes
 
 - Store project documentation under `docs/` and update this README weekly.
-- Keep API keys, passwords, private material, and unlicensed source PDFs out of the public repository.
-- Engineering decisions and test evidence will be documented in later topics.
+- Keep API keys, passwords, private material and unlicensed source PDFs out of the public repository. The Gemini API key lives only in Colab Secrets.
+- Source PDFs (`data/raw/`) are git-ignored by design. The Part B outputs (`data/processed/`) are committed. Their SHA-256 checksums match `data/week3_manifest.json` and are identical to the Part C outputs in `data/pipeline_v1/documents/`.

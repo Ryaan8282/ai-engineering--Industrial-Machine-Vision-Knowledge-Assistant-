@@ -21,6 +21,8 @@ _Last updated: 13 Dec 2026_
 | M13 | Verify pipeline rerun in Colab | ⬜ Not started | |
 
 ## Open issues
+- **Week 3 Colab rerun:** not yet verified (it needs the source PDFs).
+- **Topic 5 scores:** still need Ryan's review.
 - **Chunk count:** the committed manifest says **711** (SRC-01 380, SRC-02 331), while the Week 3 docs and proposal say **663**. Rerun the pipeline on the PDFs to settle it (Topic 4 condition P2).
 - **Non-content chunks:** 256 of 711 chunks (36%) are reference lists or back matter. Tag and exclude them before indexing (Topic 4 condition P1).
 - **Accuracy check:** comparing chunks against the PDF pages is Not Verified, because the PDFs are not in the repo.
@@ -35,3 +37,4 @@ _Last updated: 13 Dec 2026_
 | 2026-12-13 | Topic 4 Data Quality & Bias Report: GO WITH CONDITIONS |
 | 2026-12-13 | Topic 5: candidates, hard filters, 10-item evaluation and notebook prepared |
 | 2026-12-13 | Topic 5: Colab run (30/30 calls); MSDR v1.0 selects `gemini-3.1-flash-lite` |
+| 2026-12-13 | PR #1 (Topics 4–5) merged to `main`; README progress table added |
