@@ -4,7 +4,7 @@
 
 ## Project Status
 
-**AI Engineering semester project — Week 1 documentation stage.** This repository records project planning and will be expanded in later labs. The proposed RAG application has **not yet been implemented or evaluated**.
+**AI Engineering semester project: Topic 4 (data quality audit) complete.** Topics 1–3 (scope, requirements, architecture and data pipeline) are documented and committed. The Topic 4 audit gave the prepared data a **GO WITH CONDITIONS** decision. The RAG application has **not yet been implemented or evaluated**. See [PROGRESS.md](PROGRESS.md) for the milestone tracker.
 
 ## Problem Statement
 
@@ -43,13 +43,14 @@ Existing technical RAG approaches may be complex or tightly tied to particular e
 - Beginner machine vision engineers
 - Researchers exploring industrial inspection technologies
 
-## Candidate Data Sources
+## Approved Knowledge Sources (V1 corpus)
 
-1. Cognex — *Introduction to Vision Sensors*: https://www.cognex.cn/library/media/files/intro_to_vision_sensors_en.pdf
-2. National Instruments — *A Practical Guide to Machine Vision Lighting*: https://www.ni.com/en/shop/choosing-the-right-hardware-for-your-vision-applications/a-practical-guide-to-machine-vision-lighting.html
-3. *Deep Learning for Automated Visual Inspection in Manufacturing and Maintenance* (2024): https://doi.org/10.3390/asi7010011
+| ID | Source | Published | Licence |
+|---|---|---|---|
+| SRC-01 | Ren, Fang, Yan & Wu, *State of the Art in Defect Detection Based on Machine Vision*, https://doi.org/10.1007/s40684-021-00343-6 | Online 26 May 2021 (journal volume 2022) | CC BY 4.0 |
+| SRC-02 | Hütten et al., *Deep Learning for Automated Visual Inspection in Manufacturing and Maintenance: A Survey of Open-Access Papers*, https://doi.org/10.3390/asi7010011 | 22 January 2024 | CC BY 4.0 |
 
-These are **candidate sources**; their final selection, access conditions, and preparation are to be validated in later labs. Do not upload restricted or copyrighted copies without permission.
+The Week 1 candidates from Cognex and National Instruments were not adopted. The Cognex guide was inaccessible and vendor-specific (see `docs/week2_source_inventory.md`). Source PDFs are kept out of the repository (`data/raw/` is git-ignored).
 
 ## Responsible AI Considerations
 
@@ -69,9 +70,25 @@ The ChatGPT observation and system map are **Topic 1 group exercises**, not the 
 
 | Week | Focus | Deliverables | Status |
 | --- | --- | --- | --- |
-| 1 | AI system observation, conceptual system map, and semester project scope | Observation sheet, system map, project scope, README | Documentation prepared; observation evidence review pending |
-| 2 | Requirements, evaluation criteria, and V1 architecture | Topic 2 documentation and architecture diagram | Not started |
-| 3 | Data ingestion, processing, validation, and lineage | Pipeline notebook, inventory, pipeline diagram, prepared data | Not started |
+| 1 | AI system observation, conceptual system map, and semester project scope | [Observation sheet](docs/week1_observation_sheet.md), [system map](docs/week1_system_map.png), [project scope](docs/week1_project_scope.md) | Done |
+| 2 | Requirements, evaluation criteria, and V1 architecture | [Requirements v1.1](docs/week2_requirements.md), [evaluation criteria](docs/week2_evaluation_criteria.md), [architecture and ADR-01 to ADR-04](docs/week2_architecture_decisions.md), [source inventory](docs/week2_source_inventory.md) | Done |
+| 3 | Data ingestion, processing, validation, and lineage | [Pipeline notebook](notebooks/week3_pipeline.ipynb), [data inventory](docs/week3_data_inventory.md), [pipeline decisions](docs/week3_pipeline_decisions.md), [prepared JSONL and manifest](data/pipeline_v1/documents/) | Done locally. Colab rerun not verified |
+| 4 | Data quality and responsible data practices | [Data Quality & Bias Report](docs/week4_data_quality_report.md), [check script](scripts/week4_quality_checks.py), [evidence](docs/week4_evidence/) | Done: **GO WITH CONDITIONS** |
+| 5 | Model selection (build / buy / adopt / adapt) | Model Selection Decision Record, 10-item private evaluation | Not started |
+
+### Topic 4 quality gate: GO WITH CONDITIONS
+
+The gate applies to `data/pipeline_v1/documents/prepared_text.jsonl` (711 chunks):
+- **V1 provenance check:** 711/711 records passed.
+- **V2 retrieval-fitness check:** 256 of 711 chunks (36%) are flagged as reference lists or back matter.
+- **No duplicate chunks** were found.
+- **Licence:** both sources are CC BY 4.0.
+
+**Unresolved actions:**
+1. **Exclude non-content chunks from indexing.** Tag bibliography and back-matter chunks so they stay out of the retrieval index, before Topic 7.
+2. **Settle the chunk count.** Rerun the pipeline on the source PDFs to settle 711 (committed manifest) vs 663 (Week 3 docs and proposal), then update the Week 3 docs.
+3. **Spot-check against the PDFs.** Check sampled chunks against the original PDF pages, since accuracy is currently Not Verified.
+4. **Route coverage gaps to limitation answers.** AOI/AXI is not covered (0 mentions), so those questions go to insufficient-evidence answers. Answers drawing on the 2021 source need date qualifiers (RAI3).
 
 ## Repository Notes
 

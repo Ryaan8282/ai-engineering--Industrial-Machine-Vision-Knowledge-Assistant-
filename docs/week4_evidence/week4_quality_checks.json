@@ -1,0 +1,279 @@
+{
+  "audit_date": "2026-12-13",
+  "audited_output": "data/pipeline_v1/documents/prepared_text.jsonl",
+  "manifest": "data/pipeline_v1/documents/pipeline_manifest.json",
+  "population": 711,
+  "inspection_unit": "one JSONL chunk record",
+  "output_checksums_match_manifest": {
+    "data/pipeline_v1/documents/ren_2022_machine_vision_defect_detection_prepared_text.jsonl": true,
+    "data/pipeline_v1/documents/huetten_2024_deep_learning_visual_inspection_prepared_text.jsonl": true,
+    "data/pipeline_v1/documents/prepared_text.jsonl": true
+  },
+  "record_count_matches_manifest": true,
+  "records_per_source": {
+    "SRC-01": 380,
+    "SRC-02": 331
+  },
+  "V1_provenance": {
+    "tested": 711,
+    "pass": 711,
+    "fail": 0,
+    "failures": []
+  },
+  "V2_retrieval_fitness": {
+    "tested": 711,
+    "hard_fail_empty_or_over_500": 0,
+    "pass_content": 455,
+    "warning_flagged_non_content": 256,
+    "by_source_and_class": {
+      "SRC-01": {
+        "bibliography_or_backmatter": 134,
+        "content": 246
+      },
+      "SRC-02": {
+        "content": 209,
+        "bibliography_or_backmatter": 121,
+        "figure_table_or_numeric_residue": 1
+      }
+    },
+    "first_bibliography_chunk": {
+      "SRC-01": {
+        "record_id": "SRC-01-00001",
+        "page": 1
+      },
+      "SRC-02": {
+        "record_id": "SRC-02-00011",
+        "page": 1
+      }
+    },
+    "flagged_examples": [
+      "SRC-01-00001",
+      "SRC-01-00240",
+      "SRC-01-00241",
+      "SRC-01-00242",
+      "SRC-01-00243",
+      "SRC-02-00326",
+      "SRC-02-00327",
+      "SRC-02-00328",
+      "SRC-02-00329",
+      "SRC-02-00330"
+    ]
+  },
+  "length_stats": {
+    "min": 26,
+    "max": 500,
+    "mean": 403.5,
+    "under_60_chars": [
+      [
+        "SRC-01-00090",
+        "3.2.3  Micro‑Domain Vision"
+      ],
+      [
+        "SRC-02-00036",
+        "3. Categorization of Visual Inspection (Tasks)"
+      ],
+      [
+        "SRC-02-00131",
+        "4.3. Performance Evaluation by AVI Task"
+      ]
+    ]
+  },
+  "page_coverage": {
+    "SRC-01": {
+      "pages": 31,
+      "pages_with_chunks": 31,
+      "missing_pages": []
+    },
+    "SRC-02": {
+      "pages": 38,
+      "pages_with_chunks": 38,
+      "missing_pages": []
+    }
+  },
+  "uniqueness": {
+    "exact_duplicate_texts": 0,
+    "exact_examples": [],
+    "near_duplicate_pairs_jaccard_ge_0_8": [],
+    "near_duplicate_count": 0
+  },
+  "residual_page_furniture": [
+    "SRC-02-00001",
+    "SRC-02-00011"
+  ],
+  "residual_page_furniture_count": 2,
+  "hyphen_linebreak_artifacts": 0,
+  "timeliness": {
+    "SRC-01": {
+      "publication_date": "2021-05-26",
+      "age_years_at_audit": 5.6
+    },
+    "SRC-02": {
+      "publication_date": "2024-01-22",
+      "age_years_at_audit": 2.9
+    }
+  },
+  "topic_coverage_content_chunks": {
+    "illumination_lighting": {
+      "SRC-01": 55,
+      "SRC-02": 1
+    },
+    "image_acquisition_camera": {
+      "SRC-01": 44,
+      "SRC-02": 2
+    },
+    "classical_image_processing": {
+      "SRC-01": 38,
+      "SRC-02": 35
+    },
+    "deep_learning": {
+      "SRC-01": 52,
+      "SRC-02": 57
+    },
+    "pcb_aoi_axi": {
+      "SRC-01": 7,
+      "SRC-02": 0
+    }
+  },
+  "manual_review_sample": [
+    {
+      "record_id": "SRC-01-00011",
+      "page": 1,
+      "class": "content",
+      "chars": 107,
+      "text_preview": "2 Centre of Micro/Nano Manufacturing Technology (MNMT‑Dublin), University College Dublin, Dublin 4, Ireland"
+    },
+    {
+      "record_id": "SRC-01-00035",
+      "page": 3,
+      "class": "content",
+      "chars": 427,
+      "text_preview": "source is mainly used for products with red or silver colored backgrounds.\n\nInvisible light could be infrared light, ultraviolet light, or X-rays. The wavelengt"
+    },
+    {
+      "record_id": "SRC-01-00047",
+      "page": 4,
+      "class": "content",
+      "chars": 497,
+      "text_preview": "produced by the direct lighting mode, as shown in Fig. 2d. Scattering forward lighting of a dome structure is commonly used in solder joint detection, chip pin "
+    },
+    {
+      "record_id": "SRC-01-00053",
+      "page": 5,
+      "class": "content",
+      "chars": 399,
+      "text_preview": "Illumination modes Performances\n\nBright field forward lighting It is good for high contrast, but reflective surfaces produce specular reflections Dark field for"
+    },
+    {
+      "record_id": "SRC-01-00080",
+      "page": 8,
+      "class": "content",
+      "chars": 336,
+      "text_preview": "Currently, CCD sensors are widely used in machine vision [64–66]. CMOS image sensors are still in their early stages and yet to mature [67, 68]. The CMOS image "
+    },
+    {
+      "record_id": "SRC-01-00121",
+      "page": 11,
+      "class": "content",
+      "chars": 326,
+      "text_preview": "image fusion [111, 112], image coding [107, 113], image compression [114], image encryption [115], and image enhancement [116, 117].\n\n4.2  Classification\n\nDefec"
+    },
+    {
+      "record_id": "SRC-01-00156",
+      "page": 13,
+      "class": "content",
+      "chars": 358,
+      "text_preview": "which can be used to analyze image primitives and arrangement structure Gabor transform It simulates the biological action of human eyes and can extract relevan"
+    },
+    {
+      "record_id": "SRC-01-00203",
+      "page": 18,
+      "class": "content",
+      "chars": 255,
+      "text_preview": "the FCN was low, and the prediction results were coarse owing to the large amount of spatial information loss during down-sampling. Qiu et al. [256] presented a"
+    },
+    {
+      "record_id": "SRC-01-00246",
+      "page": 23,
+      "class": "bibliography_or_backmatter",
+      "chars": 461,
+      "text_preview": "J.-D. (2003). A survey on industrial vision systems, applications and tools. Image and Vision Computing, 21(2), 171–188. 12. Kopardekar, P., Mital, A., & Anand,"
+    },
+    {
+      "record_id": "SRC-01-00370",
+      "page": 30,
+      "class": "bibliography_or_backmatter",
+      "chars": 458,
+      "text_preview": "facturing—Development trend of manufacturing technology. Chinese Mechanical Engineering, 31(09), 1009–1021. 273. Kim, S., Noh, Y.-K., & Park, F. C. (2020). Effi"
+    },
+    {
+      "record_id": "SRC-02-00031",
+      "page": 4,
+      "class": "content",
+      "chars": 426,
+      "text_preview": "Table 1. Search terms used for literature research.\n\nCategory Search Terms\n\nDL-based computer vision Deep Learning, Neural Network, Convolutional Neural Network"
+    },
+    {
+      "record_id": "SRC-02-00089",
+      "page": 11,
+      "class": "content",
+      "chars": 391,
+      "text_preview": "In five publications, the authors performed crack detection with a YOLO model. Crack detection can also be performed with AlexNet, DeepLab, FCN, Mask RCNN, and "
+    },
+    {
+      "record_id": "SRC-02-00114",
+      "page": 15,
+      "class": "content",
+      "chars": 482,
+      "text_preview": "Dataset Name # Samples Resolution Learning Task Class Distribution B-Score # Publications References\n\nNEU Surface Defect Database 1800 200 × 200 Classification\n"
+    },
+    {
+      "record_id": "SRC-02-00142",
+      "page": 18,
+      "class": "content",
+      "chars": 398,
+      "text_preview": "When looking at the classification F1-scores in Figure 11, we generally see similar median values and a higher spread compared to accuracy.\n\nThis is unexpected "
+    },
+    {
+      "record_id": "SRC-02-00149",
+      "page": 19,
+      "class": "content",
+      "chars": 227,
+      "text_preview": "When looking at the localization F1-scores in Figure 13, there are fewer models with only one reported performance and also one more with a sample size of five "
+    },
+    {
+      "record_id": "SRC-02-00185",
+      "page": 24,
+      "class": "content",
+      "chars": 169,
+      "text_preview": "various environmental factors that govern the distinct operational requirements and objectives of maintenance and manufacturing scenarios. Especially for mainte"
+    },
+    {
+      "record_id": "SRC-02-00206",
+      "page": 27,
+      "class": "content",
+      "chars": 500,
+      "text_preview": "Chemistry Medicinal x Mathematics Interdisciplinary Applications Dentistry Oral Surgery Medicine x Metallurgy Metallurgical Engineering Dermatology x Optics x D"
+    },
+    {
+      "record_id": "SRC-02-00267",
+      "page": 32,
+      "class": "bibliography_or_backmatter",
+      "chars": 263,
+      "text_preview": "Identification Compared with Conventional Methods. Model. Simul. Eng. 2021, 2021, 5298882. [CrossRef] 138. Wu, D.; Zhang, H.; Yang, Y. Deep Learning-Based Crack"
+    },
+    {
+      "record_id": "SRC-02-00275",
+      "page": 33,
+      "class": "bibliography_or_backmatter",
+      "chars": 498,
+      "text_preview": "2022, 3538541. [CrossRef] 157. Park, S.S.; Tran, V.T.; Lee, D.E. Application of Various YOLO Models for Computer Vision-Based Real-Time Pothole Detection. Appl."
+    },
+    {
+      "record_id": "SRC-02-00282",
+      "page": 34,
+      "class": "bibliography_or_backmatter",
+      "chars": 496,
+      "text_preview": "infrastructure due to extreme events. Struct. Health Monit. Int. J. 2023, 22, 338–352. [CrossRef] 174. Dais, D.; Bal, I.E.; Smyrou, E.; Sarhosis, V. Automatic c"
+    }
+  ]
+}
