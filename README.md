@@ -74,7 +74,7 @@ The ChatGPT observation and system map are **Topic 1 group exercises**, not the 
 | 2 | Requirements, evaluation criteria, and V1 architecture | [Requirements v1.1](docs/week2_requirements.md), [evaluation criteria](docs/week2_evaluation_criteria.md), [architecture and ADR-01 to ADR-04](docs/week2_architecture_decisions.md), [source inventory](docs/week2_source_inventory.md) | Done |
 | 3 | Data ingestion, processing, validation, and lineage | [Pipeline notebook](notebooks/week3_pipeline.ipynb), [data inventory](docs/week3_data_inventory.md), [pipeline decisions](docs/week3_pipeline_decisions.md), [prepared JSONL and manifest](data/pipeline_v1/documents/) | Done locally. Colab rerun not verified |
 | 4 | Data quality and responsible data practices | [Data Quality & Bias Report](docs/week4_data_quality_report.md), [check script](scripts/week4_quality_checks.py), [evidence](docs/week4_evidence/) | Done: **GO WITH CONDITIONS** |
-| 5 | Model selection (build / buy / adopt / adapt) | Model Selection Decision Record, 10-item private evaluation | Not started |
+| 5 | Model selection (build / buy / adopt / adapt) | [MSDR (draft)](docs/week5_model_selection_decision_record.md), [10-item private evaluation](evaluation/week5_private_eval.json), [evaluation notebook](notebooks/week5_model_selection.ipynb) | In progress: candidates and hard filters done; model runs pending (**PROVISIONAL**) |
 
 ### Topic 4 quality gate: GO WITH CONDITIONS
 
