@@ -84,7 +84,7 @@ def main():
             "evidence_record_ids": ids, "evidence": evidence,
             "ground_truth": gt,
             "ground_truth_source": "; ".join(f"{s} p. {p}" for s, p in pages) +
-                                   " (prepared_text.jsonl, manifest week3-v1; PDF page check pending, Topic 4 P2)",
+                                   " (prepared_text.jsonl, manifest week3-v1; text confirmed on the source PDF page)",
             "scoring_note": RUBRIC[itype], "metric": "binary task success (0/1)",
         })
     spec = {"version": VERSION, "audited_output": "data/pipeline_v1/documents/prepared_text.jsonl",

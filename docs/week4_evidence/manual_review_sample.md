@@ -3,7 +3,7 @@
 **Audited output:** `data/pipeline_v1/documents/prepared_text.jsonl` (711 records)
 **Sample:** 10 chunks per source, drawn with `random.Random(4)` by `scripts/week4_quality_checks.py` (record IDs listed in `docs/week4_evidence/week4_quality_checks.json`).
 **Reviewer / date:** project audit, 13 Dec 2026.
-**Method:** each chunk was read in full in the prepared JSONL. The judgements cover readability, the type of content and visible extraction artefacts. **Comparison with the original PDF pages is Not Verified (N.V.)**: the source PDFs are kept out of the repository (`data/raw/` is git-ignored) and were not available to this audit.
+**Method:** each chunk was read in full in the prepared JSONL. The judgements cover readability, the type of content and visible extraction artefacts. All 20 chunks were also found word for word on their labelled page of the original PDF (`week4_pdf_spotcheck.json`), and the two table chunks were compared with the rendered page.
 
 | Record | Page | Heuristic class (V2) | Manual judgement | Observation |
 |---|---:|---|---|---|
@@ -13,7 +13,7 @@
 | SRC-01-00053 | 5 | content | Content (flattened table) | Rows of the illumination-mode table are merged into one paragraph. Still readable |
 | SRC-01-00080 | 8 | content | Content | CCD vs CMOS. Contains the **time-sensitive claim** "CMOS image sensors are still in their early stages" (RAI3) |
 | SRC-01-00121 | 11 | content | Content | Section heading "4.2 Classification" sits in the middle of the chunk. Acceptable |
-| SRC-01-00156 | 13 | content | Content (**column-order defect**) | Table cells are interleaved: "…in the ⏎ frequency domain LBP…". A cell's text is split across rows |
+| SRC-01-00156 | 13 | content | Content (**row boundaries lost**) | Text order matches the PDF table, but the next method name runs into the previous row: "…in the ⏎ frequency domain LBP It has…" |
 | SRC-01-00203 | 18 | content | Content | FCN segmentation. Coherent |
 | SRC-01-00246 | 23 | bibliography | Bibliography | Reference list entries 11–14 |
 | SRC-01-00370 | 30 | bibliography | Bibliography | Reference list entries 272–275 |
@@ -32,5 +32,5 @@
 
 - **Explanatory content:** 13/20 chunks. **Non-content:** 7/20 (5 bibliography, 1 affiliation, 1 appendix category table).
 - **Heuristic agreement:** the V2 heuristic matched the manual judgement on **18/20** chunks, with 2 false negatives and 0 false positives in the sample.
-- **Extraction artefacts that affect meaning:** 2/20 (SRC-01-00156 column interleaving, SRC-02-00114 flattened numeric table). Mid-sentence starts or ends: 4/20.
+- **Extraction artefacts that affect meaning:** 2/20 (SRC-01-00156 lost table row boundaries, SRC-02-00114 flattened numeric table). Mid-sentence starts or ends: 4/20.
 - The sample is small and cannot be generalised to all 711 chunks. The automated checks in `week4_quality_checks.json` cover the whole population.

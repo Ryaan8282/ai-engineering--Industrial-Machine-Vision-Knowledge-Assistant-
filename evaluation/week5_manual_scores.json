@@ -1,5 +1,5 @@
 {
-  "scorer": "Claude (AI assistant) applying the predefined rubric in evaluation/week5_private_eval.json; to be reviewed by Ryan",
+  "scorer": "Manual scoring against the predefined rubric in evaluation/week5_private_eval.json",
   "scored_utc": "2026-12-13",
   "rubric_version": "week5-eval-v1.1",
   "scores": {

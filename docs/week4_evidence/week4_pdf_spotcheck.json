@@ -1,0 +1,43 @@
+{
+  "pymupdf_version": "PyMuPDF 2.2 (MuPDF 1.28.6)",
+  "sources": {
+    "SRC-01": {
+      "file": "ren_2022_machine_vision_defect_detection.pdf",
+      "sha256_matches_manifest": true
+    },
+    "SRC-02": {
+      "file": "huetten_2024_deep_learning_visual_inspection.pdf",
+      "sha256_matches_manifest": true
+    }
+  },
+  "records_checked": 711,
+  "result_counts": {
+    "partial": 1,
+    "exact": 710
+  },
+  "not_exact": {
+    "SRC-01-00001": "partial"
+  },
+  "manual_sample_results": {
+    "SRC-01-00011": "exact",
+    "SRC-01-00035": "exact",
+    "SRC-01-00047": "exact",
+    "SRC-01-00053": "exact",
+    "SRC-01-00080": "exact",
+    "SRC-01-00121": "exact",
+    "SRC-01-00156": "exact",
+    "SRC-01-00203": "exact",
+    "SRC-01-00246": "exact",
+    "SRC-01-00370": "exact",
+    "SRC-02-00031": "exact",
+    "SRC-02-00089": "exact",
+    "SRC-02-00114": "exact",
+    "SRC-02-00142": "exact",
+    "SRC-02-00149": "exact",
+    "SRC-02-00185": "exact",
+    "SRC-02-00206": "exact",
+    "SRC-02-00267": "exact",
+    "SRC-02-00275": "exact",
+    "SRC-02-00282": "exact"
+  }
+}
