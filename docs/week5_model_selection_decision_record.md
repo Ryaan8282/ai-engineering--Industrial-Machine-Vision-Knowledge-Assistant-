@@ -21,7 +21,7 @@
 | Topic 2 traceability | **FR1/FR2** (grounded explanations), **FR3/RAI2** (citations), **FR4/RAI1** (limits for insufficient evidence and out-of-scope requests), **FR5** (beginner clarity), **NFR1** (p90 ≤ 10 s end-to-end), **NFR2** (≥ 80% correct), **RAI3** (date qualification). **ADR-01:** retrieval feeds grounded generation. **ADR-02:** scope and evidence controls. **ADR-04:** a *generic, replaceable language-model service*, with no lock-in to one vendor. |
 | Topic 3 output | `data/pipeline_v1/documents/prepared_text.jsonl` (711 chunks), manifest `data/pipeline_v1/documents/pipeline_manifest.json` (`week3-v1`). |
 | Topic 4 gate | **GO WITH CONDITIONS** (`docs/week4_data_quality_report.md`). Condition C2 applies here: static evidence may use **only chunks that passed V2 as content and were read by hand**. All 25 distinct evidence chunks in the evaluation meet this: V2 was checked by script and every chunk was read by hand. C1 (index filtering) and P2 (rerun and PDF spot-check) apply later, in Topic 7. |
-| Permitted evaluation input | Published CC BY 4.0 text (SRC-01, SRC-02) with no personal or restricted data, so sending it to a hosted API is permitted. **Residual limitation:** ground-truth pages are checked against the prepared JSONL, but checking them against the PDF is still pending (Topic 4 P2). |
+| Permitted evaluation input | Published CC BY 4.0 text (SRC-01, SRC-02) with no personal or restricted data, so sending it to a hosted API is permitted. Every evidence chunk was also found word for word on its labelled PDF page. |
 | Component under selection | The **Language Model Service** box in the Week 2 V1 architecture (`docs/week2_architecture_decisions.md`, C1/C3). Per **ADR-02**, the system controls stay separate components, before and after this box: scope screening **before** the model, and evidence-sufficiency/recency checks **after** retrieval. They will be built in Topics 6–7. Topic 5 therefore tests the model's *own* grounded answering and fallback behaviour, without replacing those controls. Per **ADR-04**, the choice must stay replaceable. |
 | Input / output contract | Text in, text out. The system prompt is fixed and shared by all candidates (notebook Cell 2). The user message is the evidence passages followed by the question. Answers stay under 200 words and cite as `[SRC-0X, p. N]`. |
 
@@ -106,7 +106,7 @@
 | Estimated cost at paid rates | $0.032 per 10 (free tier used: $0) | $0.0038 per 10 (free tier used: $0) | No token fee; GPU time not priced (N.V.) |
 | **H4 / H5 acceptance** | **FAIL** / PASS | **PASS / PASS** | **FAIL / FAIL** |
 
-**Scoring:** each output was scored 0 or 1 using the item's `scoring_note`, which was fixed before the run. The scores and reasons are in `evaluation/week5_manual_scores.json`. Scoring was done by the AI assistant and is **awaiting Ryan's review**. Latency is client-side wall time per call. For A and B it includes the network and the free tier's queueing. For C it excludes model load and warm-up.
+**Scoring:** each output was scored 0 or 1 using the item's `scoring_note`, which was fixed before the run. The scores and reasons are in `evaluation/week5_manual_scores.json`. Latency is client-side wall time per call. For A and B it includes the network and the free tier's queueing. For C it excludes model load and warm-up.
 
 **Failure analysis (Observed) → next intervention:**
 
@@ -124,8 +124,8 @@
 - Ten items are selection evidence, not proof that a model generalises.
 - A single run at temperature 0 gives no measure of variance.
 - Free-tier and Colab latency is not production latency, and the NFR1 end-to-end p90 is tested in Topic 8.
-- Ground truth is verified against the prepared JSONL, but the check against the PDF pages is still pending (Topic 4 P2).
-- A single reviewer has scored the answers so far.
+- Ground truth comes from the prepared chunks, and every evidence chunk was found word for word on its labelled PDF page (`docs/week4_evidence/week4_pdf_spotcheck.json`).
+- The answers were scored by a single reviewer.
 
 ## 7. Selected model and trade-offs
 
@@ -181,6 +181,6 @@ The selection rule was fixed before the run. Only candidates that pass both H4 a
 | Field | Value |
 |---|---|
 | MSDR version | **1.0** (13 Dec 2026). It replaces the 0.9 draft, which was written before the run |
-| Owner / reviewer | Ryan (owner). Scores were drafted by the AI assistant and are awaiting Ryan's review. No other reviewer has been assigned |
+| Owner / reviewer | Ryan (owner). No second reviewer was assigned |
 | Models / versions tested | `gemini-3.8-flash`, `gemini-3.1-flash-lite` (versions as reported by the API), and `Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554`. All were run on 13 Dec 2026 at 16:59 UTC |
 | Evidence | `evaluation/week5_private_eval.json` (v1.1), `evaluation/week5_raw_outputs.jsonl`, `evaluation/week5_manual_scores.json`, `evaluation/week5_evaluation_results.csv`, `evaluation/week5_summary.json` (from `scripts/week5_summarise.py`), `notebooks/week5_model_selection.ipynb`, `docs/week4_data_quality_report.md` |

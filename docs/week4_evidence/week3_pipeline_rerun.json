@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-13",
+  "runner": "notebooks/week3_pipeline.ipynb (all code cells except the optional export cell), unchanged",
+  "environment": "Linux, Python 3.13, PyMuPDF 2.2 (MuPDF 1.28.6)",
+  "inputs_sha256_match_manifest": true,
+  "outputs": {
+    "ren_2022_machine_vision_defect_detection_prepared_text.jsonl": {
+      "rerun_sha256": "5f863e0e179fe4c8d44c9d9d7dde0bddf75118e507a325cdad21f9476d756a38",
+      "committed_sha256": "5f863e0e179fe4c8d44c9d9d7dde0bddf75118e507a325cdad21f9476d756a38",
+      "identical": true,
+      "records": 380
+    },
+    "huetten_2024_deep_learning_visual_inspection_prepared_text.jsonl": {
+      "rerun_sha256": "1ca38be551878c5b795bdf1f2542084c2318f79874e28e063579fe13bca445f7",
+      "committed_sha256": "1ca38be551878c5b795bdf1f2542084c2318f79874e28e063579fe13bca445f7",
+      "identical": true,
+      "records": 331
+    },
+    "prepared_text.jsonl": {
+      "rerun_sha256": "f672083870123d115b1582db54523e3ae7304a89a90301952dd0b21558afd7fd",
+      "committed_sha256": "f672083870123d115b1582db54523e3ae7304a89a90301952dd0b21558afd7fd",
+      "identical": true,
+      "records": 711
+    }
+  },
+  "chunk_counts": {
+    "SRC-01": 380,
+    "SRC-02": 331,
+    "total": 711
+  },
+  "fixed_500_comparison": {
+    "SRC-01": {
+      "chunks": 310,
+      "midword_cuts": 184
+    },
+    "SRC-02": {
+      "chunks": 298,
+      "midword_cuts": 169
+    }
+  },
+  "short_chunks_under_60": {
+    "SRC-01": 1,
+    "SRC-02": 2
+  },
+  "repeatability_check": "PASS"
+}

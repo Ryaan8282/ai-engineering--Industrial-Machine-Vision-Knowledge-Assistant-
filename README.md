@@ -79,7 +79,7 @@ Quality-gate decision: **GO WITH CONDITIONS** for `data/pipeline_v1/documents/pr
 - [Evaluation results](evaluation/week5_evaluation_results.csv)
 - [Model selection notebook](notebooks/week5_model_selection.ipynb)
 
-Selected model: **`gemini-3.1-flash-lite`** (Gemini API), 10/10 on the mini evaluation with a median latency of 1.25 s. `gemini-3.8-flash` and `Qwen3-4B-Instruct-2507` were also tested.
+Selected model: **`gemini-3.1-flash-lite`** (Gemini API), 10/10 on the mini evaluation with a median latency of 1.25 s. `gemini-3.8-flash` and `Qwen3-4B-Instruct-2507` were also tested. Next step (Topic 6): refine the prompt so date notes are only added to questions about current technology, and give out-of-scope and insufficient-evidence answers different wording.
 
 ## Weekly Progress
 
