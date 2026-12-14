@@ -1,6 +1,6 @@
 # Progress — Industrial Machine Vision Knowledge Assistant
 
-_Last updated: 13 Dec 2026_
+_Last updated: 14 Dec 2026_
 
 ## Milestones (aligned to course topics)
 
@@ -10,7 +10,7 @@ _Last updated: 13 Dec 2026_
 | M2 | Topic 2: requirements v1.1, evaluation criteria, V1 architecture, ADR-01 to ADR-04 | ✅ Done | `docs/week2_*` |
 | M3 | Topic 3: ETL pipeline (PyMuPDF, block-aware 500-char chunks, JSONL, lineage manifests) | ✅ Done | `notebooks/week3_pipeline.ipynb`, `data/pipeline_v1/documents/` |
 | M4 | Proposal report + presentation | ✅ Done | Submitted outside the repo |
-| M5 | **Topic 4: Data Quality & Bias Report**: audit of the 711-chunk output. Gate: **GO WITH CONDITIONS** | ✅ Done (conditions open) | [`docs/week4_data_quality_report.md`](docs/week4_data_quality_report.md), [`scripts/week4_quality_checks.py`](scripts/week4_quality_checks.py), [`docs/week4_evidence/`](docs/week4_evidence/) |
+| M5 | **Topic 4: Data Quality & Bias Report**: audit of the 711-chunk output. Gate: **GO WITH CONDITIONS** | ✅ Done (conditions P1–P2 carried into Topics 6–7) | [`docs/week4_data_quality_report.md`](docs/week4_data_quality_report.md), [`scripts/week4_quality_checks.py`](scripts/week4_quality_checks.py), [`docs/week4_evidence/`](docs/week4_evidence/) |
 | M6 | **Topic 5: Model Selection Decision Record v1.0**. **Selected `gemini-3.1-flash-lite`** (10/10, median 1.25 s). A `gemini-3.8-flash`: 8/10, fails latency. C `Qwen3-4B`: 5/10 | ✅ Done | [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md), [`evaluation/`](evaluation/), [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb) |
 | M7 | Topic 6: prompt/context engineering, structured output, guardrails (reuses Topic 5 baseline) | ⬜ Not started | |
 | M8 | Topic 7: RAG — choose embedding model + vector store, embed/index chunks, inspect top-5 (Hit@5) | ⬜ Not started | |
@@ -37,3 +37,5 @@ _Last updated: 13 Dec 2026_
 | 2026-12-13 | Topic 5: Colab run (30/30 calls); MSDR v1.0 selects `gemini-3.1-flash-lite` |
 | 2026-12-13 | PR #1 (Topics 4–5) merged to `main`; README progress table added |
 | 2026-12-13 | Week 3 pipeline rerun on the PDFs (identical output); all 711 chunks checked against their PDF pages |
+| 2026-12-13 | Processed data committed; README kept in the original layout with Weeks 1–5 marked completed |
+| 2026-12-14 | Week 4 report updated with the PDF checks; Weeks 1–5 complete on `main` |
