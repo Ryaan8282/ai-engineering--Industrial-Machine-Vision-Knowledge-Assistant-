@@ -9,7 +9,7 @@
 - `evaluation/week5_summary.json`
 - `notebooks/week5_model_selection.ipynb`
 
-**Labels:** **Observed** · **Inferred risk** · **N.V.** (Not Verified) · **Not Tested** · **Pending evaluation**
+**Labels:** **Observed** · **Inferred risk** · **N.V.** (Not Verified) · **Not Tested**
 
 ---
 
