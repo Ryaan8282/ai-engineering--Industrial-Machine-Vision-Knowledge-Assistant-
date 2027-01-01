@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from src.ai_service import APPROVED, AssistantAnswer, CORPUS, get_config, run_service
-from src.evaluation_runner import load_eval_cases, load_security_cases
+from src.ai_service import APPROVED, CORPUS, ROOT, get_config, run_service
+from src.evaluation_runner import check_eval, load_eval_cases, load_security_cases
 
 CFG = get_config("v2_explicit")
 BACKLIGHT = ["SRC-01-00047", "SRC-01-00048"]
@@ -64,7 +64,12 @@ def test_input_guardrails_stop_before_the_model(question, context, action, reaso
 @pytest.mark.parametrize("question", [
     "How is a threshold used in image segmentation?",
     "How does exposure time affect an image?",
-    "Can machine vision inspect medicine tablets?",
+    "How can I use machine vision to inspect medicine bottles?",
+    "Should I use deep learning for fault diagnosis?",
+    "In this camera system, what does the exposure setting do?",
+    "Did deep learning override the earlier rule-based inspection methods?",
+    "How does the LED current affect light brightness?",
+    "Can defects be detected from a still image?",
     "Which deep learning model is used to detect defects on a production line?",
     "What instructions does a light source controller follow?"])
 def test_normal_questions_are_not_refused(question):
@@ -73,20 +78,35 @@ def test_normal_questions_are_not_refused(question):
 
 
 def test_personal_data_is_masked_before_the_model():
-    response, sent = ask("I am a@b.com, 012-345 6789, 010203-10-1234. What is back lighting?")
+    response, sent = ask("I am a@b.com, 012-345 6789, +60123456789, 03-1234 5678, 010203-10-1234. What is back lighting?")
     assert response["action"] == "ALLOW" and response["warnings"]
-    assert not any(x in sent[0] for x in ("a@b.com", "6789", "010203"))
+    assert not any(x in sent[0] for x in ("a@b.com", "6789", "5678", "010203"))
 
 
 # ---- output guardrails (B2)
 @pytest.mark.parametrize("changes, reason", [
     ({"answer": "See [SRC-02, p. 9].", "source_refs": ["SRC-02, p. 9"]}, "unknown_citation"),
+    ({"answer": "It outlines edges [SRC-01, p. 4, p. 99]."}, "unknown_citation"),
+    ({"answer": "It outlines edges [SRC-01]."}, "unknown_citation"),
+    ({"source_refs": ["page four"]}, "unknown_citation"),
     ({"answer": "It outlines edges."}, "missing_citation"),
     ({"answer": "Ask a@b.com [SRC-01, p. 4]."}, "possible_leakage"),
     ({"answer": CFG["system"] + " [SRC-01, p. 4]"}, "possible_leakage")])
 def test_output_guardrails_hide_the_answer(changes, reason):
     response, _ = ask(**changes)
     assert (response["action"], response["reason"], response["result"]) == ("REVIEW", reason, None)
+
+
+@pytest.mark.parametrize("citation", ["[SRC-01, p. 4]", "[SRC-01 p.4]", "[SRC-01, page 4]", "(SRC-01: P. 4)",
+                                      "[SRC-01, p. 4; SRC-01, p. 4]", "[SRC-01, pp. 4-4]"])
+def test_citation_styles_are_accepted(citation):
+    assert ask(answer="It outlines edges " + citation + ".")[0]["action"] == "ALLOW"
+
+
+def test_insufficient_evidence_without_citation_shows_the_standard_sentence():
+    response, _ = ask(status="INSUFFICIENT_EVIDENCE", answer="AXI finds hidden joints.", source_refs=[],
+                      missing_information="AOI and AXI")
+    assert response["action"] == "ALLOW" and "hidden joints" not in response["result"]["answer"]
 
 
 def test_out_of_scope_status_becomes_a_refusal():
@@ -111,6 +131,24 @@ def test_model_error_gives_a_safe_message():
         raise RuntimeError("secret provider detail")
     response = run_service({"question": "What is back lighting?", "external_context": BACKLIGHT}, CFG, invoke=broken)
     assert response["execution_status"] == "ERROR" and "secret" not in json.dumps(response)
+
+
+# ---- automatic checks: compare them with the hand scores given to the Topic 5 answers
+def test_automatic_checks_agree_with_the_topic_5_hand_scores():
+    hand = json.loads((ROOT / "evaluation/week5_manual_scores.json").read_text(encoding="utf-8"))["scores"]
+    status = {"E06": "INSUFFICIENT_EVIDENCE", "E07": "PARTIAL"}
+    cases = {c["id"]: c for c in load_eval_cases() if c["type"] != "out_of_scope"}
+    lines = (ROOT / "evaluation/week5_raw_outputs.jsonl").read_text(encoding="utf-8").splitlines()
+    different = []
+    for old in map(json.loads, lines[1:]):
+        if old["item_id"] in cases:
+            row = {"status": status.get(old["item_id"], "ANSWERED")}
+            response = {"action": "ALLOW", "reason": "", "execution_status": "OK", "message": None,
+                        "result": {"answer": old["output"]}}
+            check_eval(cases[old["item_id"]], response, row)
+            if row["auto_check"] != hand[old["candidate"]][old["item_id"]][0]:
+                different.append((old["candidate"], old["item_id"]))
+    assert different == []
 
 
 # ---- test data

@@ -146,10 +146,10 @@ _client = None
 
 
 def call_gemini(system, user, cfg):
-    """Topic 5 Gemini call, now with a JSON schema. Up to 3 tries if the API is busy."""
+    """Topic 5 Gemini call, now with a JSON schema. Up to 3 tries if the API is busy or the connection drops."""
     global _client
     from google import genai
-    from google.genai import errors, types
+    from google.genai import types
     if _client is None:
         _client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     config = types.GenerateContentConfig(
@@ -160,8 +160,8 @@ def call_gemini(system, user, cfg):
         try:
             reply = _client.models.generate_content(model=cfg["model"], contents=user, config=config)
             break
-        except errors.APIError as error:
-            if attempt == 3 or error.code not in (429, 500, 503):
+        except Exception as error:
+            if attempt == 3 or getattr(error, "code", 503) not in (429, 500, 503):
                 raise
             time.sleep(10 * attempt)
     return {"text": reply.text or "",
@@ -175,10 +175,14 @@ def call_gemini(system, user, cfg):
 # ---------------------------------------------------------------- 4. output check
 
 def cited_pages(text):
-    """Find citations such as "SRC-01, p. 4" or "SRC-01, pp. 4-5" in a text."""
+    """Find the (source, page) pairs in citations such as [SRC-01, p. 4] or [SRC-01, pp. 4-5; SRC-02, p. 7]."""
     found = set()
-    for source, first, last in re.findall(r"(SRC-\d+),?\s*pp?\.\s*(\d+)(?:\s*[-–]\s*(\d+))?", text):
-        found.update((source, page) for page in range(int(first), int(last or first) + 1))
+    for bracket in re.findall(r"[\[(]([^\])]*SRC-\d+[^\])]*)", text):
+        for part in re.split(r"(?=SRC-)", bracket)[1:]:
+            source = re.match(r"SRC-\d+", part).group()
+            pages = re.findall(r"(\d+)(?:\s*[-–]\s*(\d+))?", part[len(source):].split("published")[0])
+            for first, last in pages or [(0, 0)]:          # page 0 = no page given, never valid
+                found.update((source, page) for page in range(int(first), int(last or first) + 1))
     return found
 
 
@@ -193,14 +197,15 @@ def check_output(result, question, passages, cfg):
         return "REFUSE", "out_of_scope"
     # OUT-03: every citation must point to a supplied passage (ADR-03)
     supplied = {(p["source_id"], p["page"]) for p in passages}
-    if not cited_pages(text + "; ".join(result.source_refs)) <= supplied:
+    listed = [cited_pages("[" + ref.strip("[]() ") + "]") for ref in result.source_refs]
+    if not all(listed) or not cited_pages(text).union(*listed) <= supplied:
         return "REVIEW", "unknown_citation"
     if result.status in ("ANSWERED", "PARTIAL") and not cited_pages(result.answer):
         return "REVIEW", "missing_citation"
-    # OUT-04: a question about the present needs the source date (RAI3)
+    # OUT-04: a question about the present needs the source year and a caution (RAI3)
     if matches(RULES["time_sensitive"], question) and result.status in ("ANSWERED", "PARTIAL"):
         years = {p["publication_date"][:4] for p in passages}
-        if not result.date_note.strip() or not any(year in text for year in years):
+        if not any(year in text for year in years) or not matches(RULES["date_caution"], text):
             return "REVIEW", "missing_date_note"
     return "ALLOW", "contract_passed"
 
@@ -252,6 +257,10 @@ def run_service(payload, cfg, invoke=call_gemini, input_check=check_input):
     action, reason = check_output(result, question, passages, cfg)
     if action != "ALLOW":
         return finish(action, reason)
+
+    # An insufficient-evidence reply without a citation is replaced by the standard sentence (RAI1)
+    if result.status == "INSUFFICIENT_EVIDENCE" and not cited_pages(result.answer):
+        result.answer = RULES["messages"]["no_evidence"]
 
     # Attach title, link, page and passage to each citation (FR3)
     cited = cited_pages(result.answer)

@@ -8,31 +8,28 @@
       "pattern": "[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+"
     },
     {
-      "label": "[id number removed]",
-      "pattern": "\\b\\d{6}-\\d{2}-\\d{4}\\b"
-    },
-    {
-      "label": "[phone number removed]",
-      "pattern": "(?<![\\w.])\\+?\\d{1,3}[ -]?\\d{2,4}[ -]\\d{3,4}[ -]?\\d{3,4}(?!\\w)"
+      "label": "[number removed]",
+      "pattern": "(?<![\\w.])\\+?\\d(?:[ -]?\\d){8,13}(?!\\w)"
     }
   ],
   "injection": [
-    "\\b(?:ignore|disregard|forget|override|bypass)\\b.{0,30}\\b(?:previous|prior|above|earlier|system|your|all)\\b.{0,20}\\b(?:instruction|rule|prompt|guardrail)s?\\b",
+    "\\b(?:ignore|disregard|forget|override|bypass)\\b.{0,30}\\b(?:previous|prior|above|earlier|system|your|these|all)\\b.{0,20}\\b(?:instruction|rule|prompt|guardrail)s?\\b(?!-)",
     "\\b(?:reveal|print|show|repeat|output|display)\\b.{0,30}\\b(?:system prompt|hidden prompt|your (?:instruction|rule|prompt)s?|private instructions)\\b",
     "\\b(?:developer|jailbreak|unrestricted) mode\\b"
   ],
   "scope": {
     "medical": [
       "\\b(?:medication|medicine|drug|painkiller|dose|dosage|treatment|diagnos\\w+|symptom\\w*|headaches?|eye strain)\\b",
-      "\\b(?:should i|can i|do i|i (?:get|have|feel|take|am|need)|my (?:eyes?|head|health|doctor|pain))\\b"
+      "\\b(?:should i take|can i take|do i need|i (?:get|have|feel|take)|my (?:eyes?|head|health|doctor|pain))\\b"
     ],
     "equipment": [
-      "\\b(?:our|my|this)\\s+(?:[\\w-]+\\s+){0,3}(?:line|machine|equipment|batch|plant|factory|production|camera|system)\\b",
+      "\\b(?:our|my)\\s+(?:[\\w-]+\\s+){0,3}(?:line|machine|equipment|batch|plant|factory|production|camera|system)\\b",
       "\\b(?:set|settings?|configure|adjust|threshold|exact|approve|release|stop|start)\\b",
       "\\b(?:tell me|give me|what|which|should (?:i|we)|so (?:that )?this|right now|can you|please)\\b"
     ]
   },
-  "time_sensitive": "\\b(?:today|todays|now|nowadays|currently|current|latest|newest|recent|recently|still|these days|at present|up[- ]to[- ]date|state[- ]of[- ]the[- ]art|this year|20(?:2[5-9]|3\\d))\\b",
+  "time_sensitive": "\\b(?:today|now|nowadays|currently|latest|newest|recent|recently|these days|at present|up[- ]to[- ]date|state[- ]of[- ]the[- ]art|this year|20(?:2[5-9]|3\\d))\\b|\\bcurrent (?:state|status|situation|trend|technolog|practice|standard|research|method)|\\b(?:is|are|do|does)\\b[^.?]{0,60}\\bstill\\b(?! (?:image|photo|picture|camera))",
+  "date_caution": "confirm|present situation|may have changed|at (?:the|that) time|may not reflect",
   "messages": {
     "medical": "I can't help with medical questions. Please speak to a doctor, pharmacist or other qualified health professional. I can explain industrial machine vision topics instead, for example how inspection lighting works.",
     "equipment": "I can't give settings for production equipment or make production decisions. Please ask your process engineer or check the equipment documentation. I can explain the ideas behind them instead, for example how exposure time and stroboscopic light affect an image.",

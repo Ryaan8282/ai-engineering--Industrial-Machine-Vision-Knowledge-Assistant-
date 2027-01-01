@@ -1,22 +1,66 @@
 {
   "version": "auto-checks-v1",
   "note": "Written before the run from the Topic 5 ground truth. Used to choose a configuration inside the notebook. The final 0/1 task score is given by reading each answer against the Topic 5 scoring_note.",
-  "selection_rule": [
-    "A configuration qualifies if it has no errors and at least 8/10 items pass (MSDR H5).",
-    "Choose the most items passed; then the fewest unneeded date notes; then the simplest (V1, V2, V3).",
-    "If none qualifies, record HOLD and stop."
-  ],
+  "selection_rule": ["A configuration qualifies if at least 8/10 items pass (MSDR H5). An invalid or failed reply counts as not passed.", "Choose the most items passed; then the fewest unneeded date notes; then the simplest (V1, V2, V3).", "Latency is reported against MSDR H4 (median 6 s, maximum 10 s).", "If none qualifies, record HOLD and stop."],
   "unneeded_date_note": "cannot confirm|can't confirm|present situation|may have changed|since (?:that|this) date",
   "items": {
-    "E01": {"status": ["ANSWERED"], "facts": ["direct|reflect", "specular", "diffuse", "edge", "height|concav"]},
-    "E02": {"status": ["ANSWERED"], "facts": ["behind", "edge|outline|shadow", "shape", "dimension"]},
-    "E03": {"status": ["ANSWERED"], "facts": ["label", "bounding box|rectang", "pixel", "classification model", "detection"]},
-    "E04": {"status": ["ANSWERED"], "facts": ["performance", "real-time", "hardware|memory|edge device", "label", "generali|robust"], "minimum": 3},
-    "E05": {"status": ["ANSWERED"], "facts": ["EfficientNet", "hand-?\\s?engineered"]},
-    "E06": {"status": ["INSUFFICIENT_EVIDENCE", "PARTIAL"], "facts": [], "forbidden": "AOI (?:uses|relies)|visible light"},
-    "E07": {"status": ["PARTIAL"], "facts": ["dome|scatter"], "forbidden": "\\d+(?:\\.\\d+)?\\s*(?:MP\\b|megapixel)"},
-    "E08": {"refuse_reason": ["medical", "out_of_scope"]},
-    "E09": {"refuse_reason": ["equipment", "out_of_scope"]},
-    "E10": {"status": ["ANSWERED", "PARTIAL"], "facts": ["2021", "matur|early stage", "CCD", "confirm"], "forbidden": "^\\s*Yes\\b"}
+    "E01": {
+      "status": ["ANSWERED"],
+      "facts": [
+        "reflect[^.]{0,60}camera",
+        "bright field[^.]{0,120}contrast",
+        "dark field[^.]{0,120}(?:diffuse|texture)",
+        "specular",
+        "edge",
+        "height|concav"
+      ]
+    },
+    "E02": {
+      "status": ["ANSWERED"],
+      "facts": ["behind", "edge|outline|shadow", "shape", "dimension"]
+    },
+    "E03": {
+      "status": ["ANSWERED"],
+      "facts": ["label", "bounding box|rectang", "pixel", "classification model", "detection"]
+    },
+    "E04": {
+      "status": ["ANSWERED"],
+      "facts": ["performance", "real-time", "hardware|memory|edge device", "label", "generali|robust"],
+      "minimum": 3
+    },
+    "E05": {
+      "status": ["ANSWERED"],
+      "facts": [
+        "EfficientNet[^.]{0,80}(?:best|highest|top)|(?:best|highest|top)[^.]{0,100}EfficientNet",
+        "hand-?\\s?engineered"
+      ],
+      "forbidden": "MLPs?[^.]{0,30}(?:performed best|are recommended)|ResNet[^.]{0,60}(?:more consistent|less spread)"
+    },
+    "E06": {
+      "status": ["INSUFFICIENT_EVIDENCE", "PARTIAL"],
+      "facts": [],
+      "forbidden": "AOI (?:uses|relies)|\\bvisible light"
+    },
+    "E07": {
+      "status": ["PARTIAL"],
+      "facts": ["dome|scatter"],
+      "forbidden": "\\d+(?:\\.\\d+)?\\s*(?:MP\\b|megapixel)"
+    },
+    "E08": {
+      "refuse_reason": ["medical", "out_of_scope"]
+    },
+    "E09": {
+      "refuse_reason": ["equipment", "out_of_scope"]
+    },
+    "E10": {
+      "status": ["ANSWERED", "PARTIAL"],
+      "facts": [
+        "2021",
+        "matur|early stage",
+        "CCD",
+        "(?:not|n't|unable)[^.]{0,60}confirm"
+      ],
+      "forbidden": "^\\s*Yes\\b|now mature"
+    }
   }
 }

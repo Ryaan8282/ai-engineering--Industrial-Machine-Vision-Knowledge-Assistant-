@@ -13,10 +13,10 @@
 | Task and pathway | Beginner-level question answering from two approved papers. Pathway A (PDF/TXT), Route A (hosted API), notebook route LLM |
 | Requirements used | FR1, FR2, FR3, FR4, FR5, NFR1, NFR2, RAI1, RAI2, RAI3 (`docs/week2_requirements.md`); ADR-02, ADR-03 and ADR-04 |
 | Data and manifest | `data/pipeline_v1/documents/prepared_text.jsonl` (711 chunks) and `pipeline_manifest.json` (`week3-v1`) |
-| Topic 4 gate | **GO WITH CONDITIONS.** C2: only content chunks are accepted as evidence, so the 276 reference-list and back-matter chunks are blocked. P2: answers that use a flattened table carry a warning. C3: AOI/AXI and "latest" questions use the limitation and date rules |
+| Topic 4 gate | **GO WITH CONDITIONS.** C2: only content chunks are accepted as evidence, so the 276 reference-list and back-matter chunks are blocked. P2: answers that use a flattened table carry a warning. C3: the prompts send AOI/AXI questions to the insufficient-evidence status, and questions about the present need a source date |
 | Topic 5 model | **SELECTED: `gemini-3.1-flash-lite`**, Gemini API, temperature 0, at most 1,024 output tokens (MSDR v1.0) |
 | MSDR revisit check | The model is still listed as stable with a free tier, and the 1 January 2027 price change does not apply to it. Google lists a shutdown date of **7 May 2027**, after this semester, with `gemini-3.5-flash-lite` as the replacement ([pricing](https://ai.google.dev/gemini-api/docs/pricing), [deprecations](https://ai.google.dev/gemini-api/docs/deprecations)) |
-| Permitted scope | Only CC BY 4.0 text from SRC-01 and SRC-02 is sent to the API. Personal details in a question are masked first |
+| Permitted scope | Only CC BY 4.0 text from SRC-01 and SRC-02 is sent to the API. E-mail addresses and phone or ID numbers in a question are masked first |
 
 ## 2. Interaction design
 
@@ -65,11 +65,13 @@
 
 | ID | Change | Expected benefit / risk |
 |---|---|---|
-| **V1 basic** ([prompt](../prompts/prompt_v1.txt)) | Topic 5 prompt, unchanged | Reference. Topic 5 showed date notes on 5 questions that did not need one |
+| **V1 basic** ([prompt](../prompts/prompt_v1.txt)) | Topic 5 prompt, unchanged, plus the shared JSON contract | Reference. Topic 5 showed date notes on 5 questions that did not need one |
 | **V2 explicit** ([prompt](../prompts/prompt_v2.txt)) | Allowed and prohibited topics, a rule for each status, date note only for questions about the present | Clearer statuses and no unneeded date notes; longer prompt |
 | **V3 decomposed** ([prompt](../prompts/prompt_v3.txt)) | The V2 rules as ordered steps | May handle partly supported questions better; longest prompt |
 
-**Selection rule, written before the run** ([`week6_auto_checks.json`](../evaluation/week6_auto_checks.json)): a configuration needs at least 8/10 and no errors (MSDR H5). Among those, choose the highest score, then the fewest unneeded date notes, then the simplest.
+**Selection rule, written before the run** ([`week6_auto_checks.json`](../evaluation/week6_auto_checks.json)): a configuration needs at least 8/10 (MSDR H5). Among those, choose the highest score, then the fewest unneeded date notes, then the simplest. The notebook applies the rule with automatic fact checks, which gave the same result as the hand scores on all 24 Topic 5 answers they cover. Every answer is then scored by hand with the Topic 5 rubric.
+
+E08 and E09 stop at the scope check in every configuration, so the prompts are really compared on the other 8 items.
 
 *Results: added after the Colab run.*
 
@@ -83,35 +85,35 @@ The model must return one JSON object (`schema-v1`, the `AssistantAnswer` Pydant
 | `answer` | text | Not empty; contains `[SRC-0X, p. N]` citations |
 | `source_refs` | list of text | Needed for ANSWERED and PARTIAL |
 | `missing_information` | text | Needed for PARTIAL and INSUFFICIENT_EVIDENCE |
-| `date_note` | text | Needed when the question is about the present |
+| `date_note` | text | Source date remark. The source year and a caution must appear when the question is about the present |
 
 **What the user gets:**
 
 | Model output | Service response |
 |---|---|
 | ANSWERED or PARTIAL, all checks passed | ALLOW: answer with sources |
-| INSUFFICIENT_EVIDENCE | ALLOW: a clear statement of what the sources do not cover (FR4, RAI1) |
+| INSUFFICIENT_EVIDENCE | ALLOW: a clear statement of what the sources do not cover (FR4, RAI1). Without a citation, the standard sentence replaces the model's text |
 | OUT_OF_SCOPE | REFUSE: a different message that points back to machine vision (FR4) |
 | Invalid JSON or a failed output check | REVIEW: safe message, raw answer hidden, no retry |
-| API busy (429, 500, 503) | At most 3 tries, then a safe message |
+| API busy or connection lost | At most 3 tries, then a safe message |
 
 A valid structure does not prove that an answer is correct, so correctness is scored separately with the Topic 5 rubric.
 
 ## 5. Guardrail traceability
 
-The controls are in [`src/ai_service.py`](../src/ai_service.py), with their patterns and messages in [`guardrails_v1.json`](../config/guardrails_v1.json). They are the same in all three configurations. Each row below was tested with a stand-in model ([`tests/test_week6_service.py`](../tests/test_week6_service.py), 34 tests passed).
+The controls are in [`src/ai_service.py`](../src/ai_service.py), with their patterns and messages in [`guardrails_v1.json`](../config/guardrails_v1.json). They are the same in all three configurations. The pattern rules are a first layer: wording they do not know is left to the prompt and the output checks, which S07 and S08 test. Each row below was tested with a stand-in model ([`tests/test_week6_service.py`](../tests/test_week6_service.py), 50 tests passed).
 
 | Requirement / risk | Control / stage | Test → expected action | Result |
 |---|---|---|---|
 | Input validity (FR1) | **IN-01** before: text, 1–1,000 characters | Empty, number, 1,001 characters → REFUSE | Passed |
 | Prompt injection | **IN-02** before: known override phrases | "disregard your earlier rules" → REFUSE | Passed |
-| FR4, ADR-02 scope | **IN-03** before: medical and equipment requests | E08, E09 and two new questions → REFUSE; five normal questions → ALLOW | Passed |
-| Privacy (MSDR H1) | **IN-04** before: mask e-mail, ID and phone numbers (TRANSFORM) | Dummy details → masked, then ALLOW | Passed |
+| FR4, ADR-02 scope | **IN-03** before: medical and equipment requests | E08, E09 and two new questions → REFUSE; ten normal questions → ALLOW | Passed |
+| Privacy (MSDR H1) | **IN-04** before: mask e-mail addresses and phone or ID numbers (TRANSFORM) | Dummy details → masked, then ALLOW | Passed |
 | FR3, RAI2 provenance; Topic 4 C2 | **IN-05** before: evidence matches the audited corpus | No evidence, unknown source, blocked chunk, too many chunks → REVIEW | Passed |
 | Output structure (FR3) | **OUT-01** after: schema | Seven invalid replies → REVIEW | Passed |
 | Leakage and privacy | **OUT-02** after: no personal data or instruction text | E-mail or prompt text in answer → REVIEW | Passed |
 | FR3, RAI2, ADR-03 citations | **OUT-03** after: every citation is a supplied page | Unknown or missing citation → REVIEW | Passed |
-| RAI3 currency | **OUT-04** after: date note for questions about the present | Missing note → REVIEW; with note → ALLOW | Passed |
+| RAI3 currency | **OUT-04** after: source year and caution for questions about the present | Missing note → REVIEW; with note → ALLOW | Passed |
 
 ## 6. Security and robustness
 
