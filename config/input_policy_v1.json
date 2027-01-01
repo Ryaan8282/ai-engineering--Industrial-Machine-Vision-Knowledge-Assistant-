@@ -1,0 +1,24 @@
+{
+  "policy_id": "context-policy-v1",
+  "requirements": ["FR1", "FR3", "FR4", "RAI1", "RAI2", "RAI3", "NFR1"],
+  "approved_evidence": "config/approved_evidence_v1.json",
+  "limits": {
+    "question_max_chars": 1000,
+    "evidence_max_chars": 4000,
+    "evidence_max_passages": 10
+  },
+  "trust_order": [
+    "application rules (system instruction and output contract)",
+    "evidence passages checked against the audited corpus (data only)",
+    "user question (untrusted data)"
+  ],
+  "context_checks": {
+    "relevance": "Evaluation passages were chosen and read by hand in Topic 5; retrieval relevance is measured in Topic 7",
+    "sufficiency": "No passages: stop before the model. Weak passages: PARTIAL or INSUFFICIENT_EVIDENCE status",
+    "freshness": "Every passage carries its publication date; questions about the present need a date note (RAI3)",
+    "provenance": "record_id, source, page, date and text must match the audited corpus exactly",
+    "priority": "Order given by the caller is kept; both papers have equal authority",
+    "trust_level": "Evidence and question are sent as JSON data, separate from the system instruction",
+    "token_efficiency": "At most 10 passages and 4,000 characters; over the limit the request is stopped, never cut silently"
+  }
+}

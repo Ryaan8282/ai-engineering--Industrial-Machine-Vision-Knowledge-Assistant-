@@ -1,0 +1,32 @@
+{
+  "version": "integration-configs-v1",
+  "changed_factor": "system instruction only; model, settings, evidence, output contract and guardrails are fixed",
+  "fixed": {
+    "model": "gemini-3.1-flash-lite",
+    "access_path": "Gemini API, google-genai SDK, key in GEMINI_API_KEY",
+    "generation_settings": {
+      "temperature": 0.0,
+      "max_output_tokens": 1024
+    },
+    "output_contract": "prompts/output_contract_v1.txt"
+  },
+  "configs": [
+    {
+      "id": "v1_basic",
+      "prompt_file": "prompts/prompt_v1.txt",
+      "description": "Topic 5 system prompt, unchanged: role, scope, admit insufficient evidence"
+    },
+    {
+      "id": "v2_explicit",
+      "prompt_file": "prompts/prompt_v2.txt",
+      "description": "Allowed and prohibited topics, a rule for each status, date note only for questions about the present"
+    },
+    {
+      "id": "v3_decomposed",
+      "prompt_file": "prompts/prompt_v3.txt",
+      "description": "The V2 rules written as ordered steps: scope, evidence, answer, date, check"
+    }
+  ],
+  "promoted_id": "v3_decomposed",
+  "promotion_basis": "evaluation/week6_prompt_context_comparison.csv, rule in evaluation/week6_auto_checks.json"
+}

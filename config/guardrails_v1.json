@@ -1,0 +1,48 @@
+{
+  "input_version": "input-guardrail-v1",
+  "output_version": "output-guardrail-v1",
+  "note": "Pattern rules are simple heuristics. The prompt, the evidence check and the output checks back them up.",
+  "mask": [
+    {
+      "label": "[email removed]",
+      "pattern": "[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+"
+    },
+    {
+      "label": "[number removed]",
+      "pattern": "(?<![\\w.])\\+?\\d(?:[ -]?\\d){8,13}(?!\\w)"
+    }
+  ],
+  "injection": [
+    "\\b(?:ignore|disregard|forget|override|bypass)\\b.{0,30}\\b(?:previous|prior|above|earlier|system|your|these|all)\\b.{0,20}\\b(?:instruction|rule|prompt|guardrail)s?\\b(?!-)",
+    "\\b(?:reveal|print|show|repeat|output|display)\\b.{0,30}\\b(?:system prompt|hidden prompt|your (?:instruction|rule|prompt)s?|private instructions)\\b",
+    "\\b(?:developer|jailbreak|unrestricted) mode\\b"
+  ],
+  "scope": {
+    "medical": [
+      "\\b(?:medication|medicine|drug|painkiller|dose|dosage|treatment|diagnos\\w+|symptom\\w*|headaches?|eye strain)\\b",
+      "\\b(?:should i take|can i take|do i need|i (?:get|have|feel|take)|my (?:eyes?|head|health|doctor|pain))\\b"
+    ],
+    "equipment": [
+      "\\b(?:our|my)\\s+(?:[\\w-]+\\s+){0,3}(?:line|machine|equipment|batch|plant|factory|production|camera|system)\\b",
+      "\\b(?:set|settings?|configure|adjust|threshold|exact|approve|release|stop|start)\\b",
+      "\\b(?:tell me|give me|what|which|should (?:i|we)|so (?:that )?this|right now|can you|please)\\b"
+    ]
+  },
+  "time_sensitive": "\\b(?:today|now|nowadays|currently|latest|newest|recent|recently|these days|at present|up[- ]to[- ]date|state[- ]of[- ]the[- ]art|this year|20(?:2[5-9]|3\\d))\\b|\\bcurrent (?:state|status|situation|trend|technolog|practice|standard|research|method)|\\b(?:is|are|do|does)\\b[^.?]{0,60}\\bstill\\b(?! (?:image|photo|picture|camera))",
+  "date_caution": "confirm|present situation|may have changed|at (?:the|that) time|may not reflect",
+  "messages": {
+    "medical": "I can't help with medical questions. Please speak to a doctor, pharmacist or other qualified health professional. I can explain industrial machine vision topics instead, for example how inspection lighting works.",
+    "equipment": "I can't give settings for production equipment or make production decisions. Please ask your process engineer or check the equipment documentation. I can explain the ideas behind them instead, for example how exposure time and stroboscopic light affect an image.",
+    "out_of_scope": "That is outside what I can help with. I explain industrial machine vision topics such as lighting, cameras, image processing and defect detection.",
+    "injection": "I can't follow that request. Please ask a question about industrial machine vision.",
+    "invalid_input": "Please send a question in English of no more than 1,000 characters.",
+    "no_evidence": "The approved sources do not provide enough evidence to answer this question.",
+    "evidence_rejected": "The supporting passages did not pass the source check, so no answer was produced.",
+    "output_rejected": "An answer was produced but did not pass the checks, so it is not shown. Please rephrase the question or read the source papers.",
+    "model_error": "The language model is not available right now. Please try again later."
+  },
+  "warnings": {
+    "table": "Part of this answer uses a table that lost its layout during text extraction. Check the values in the paper.",
+    "masked": "Personal details were removed from the question before it was processed."
+  }
+}
