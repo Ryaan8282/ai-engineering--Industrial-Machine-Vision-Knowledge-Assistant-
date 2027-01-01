@@ -20,3 +20,6 @@ Thumbs.db
 
 # Source PDFs stay local. data/processed/ (Topic 3 Part B, CC BY text, reviewed in Topic 4) is committed.
 data/raw/
+
+# Topic 7 search index: rebuilt from the corpus when needed
+data/index_v2/

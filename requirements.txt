@@ -1,0 +1,7 @@
+# Topics 6 and 7: AI service and document search
+google-genai==3.12.0
+pydantic>=2
+chromadb==1.5.9
+tokenizers<1
+rank-bm25==0.2.2
+pytest
