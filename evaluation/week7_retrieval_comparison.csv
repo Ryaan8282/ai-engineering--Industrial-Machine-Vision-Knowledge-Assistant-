@@ -1,0 +1,61 @@
+method,question_id,question,first_relevant_rank,hit_at_5,reciprocal_rank,top_5
+keyword,D01,Why is checking products by eye not good enough for modern factories?,5,1,0.2,SRC-01-00102 SRC-02-00106 SRC-01-00005 SRC-01-00036 SRC-01-00007
+keyword,D02,What are the main parts of a typical machine vision inspection system?,19,0,0.053,SRC-01-00020 SRC-01-00233 SRC-01-00225 SRC-01-00018 SRC-01-00227
+keyword,D03,Why are ring-shaped LED lights popular for inspection?,1,1,1.0,SRC-01-00030 SRC-01-00031 SRC-01-00056 SRC-02-00076 SRC-02-00012
+keyword,D04,How can structured light be used to measure the 3D shape of an object?,1,1,1.0,SRC-01-00051 SRC-01-00048 SRC-01-00050 SRC-01-00049 SRC-01-00071
+keyword,D05,What does a polarizer do in an inspection setup?,2,1,0.5,SRC-01-00058 SRC-01-00060 SRC-01-00176 SRC-02-00031 SRC-02-00041
+keyword,D06,Why would someone use a fisheye lens to inspect the inside of a pipe?,1,1,1.0,SRC-01-00086 SRC-01-00085 SRC-01-00088 SRC-01-00089 SRC-01-00087
+keyword,D07,Why do we remove noise from an image before analysing it?,4,1,0.25,SRC-01-00058 SRC-01-00111 SRC-01-00115 SRC-01-00108 SRC-01-00120
+keyword,D08,What is the difference between spatial domain and frequency domain image processing?,1,1,1.0,SRC-01-00110 SRC-01-00112 SRC-01-00109 SRC-01-00111 SRC-01-00115
+keyword,D09,What are the strengths and weaknesses of the local binary pattern for describing texture?,2,1,0.5,SRC-01-00137 SRC-01-00131 SRC-01-00101 SRC-01-00157 SRC-01-00128
+keyword,D10,"What jobs do the convolutional, pooling and fully connected layers do in a CNN?",1,1,1.0,SRC-01-00154 SRC-01-00178 SRC-01-00172 SRC-01-00206 SRC-02-00198
+keyword,D11,How can we train a defect classifier when we only have a few labelled pictures?,1,1,1.0,SRC-01-00166 SRC-01-00140 SRC-01-00143 SRC-02-00107 SRC-01-00221
+keyword,D12,Which object detectors are faster and which are more accurate: region-based ones or YOLO-style ones?,8,0,0.125,SRC-02-00163 SRC-02-00149 SRC-01-00171 SRC-02-00077 SRC-02-00148
+keyword,D13,When is an LSTM network useful for finding defects?,1,1,1.0,SRC-01-00213 SRC-01-00214 SRC-01-00216 SRC-02-00130 SRC-01-00106
+keyword,D14,What makes real-time inspection on a production line hard to achieve?,1,1,1.0,SRC-01-00225 SRC-01-00029 SRC-01-00233 SRC-01-00232 SRC-01-00007
+keyword,D15,What was the most common use case for deep learning inspection in the surveyed papers?,5,1,0.2,SRC-02-00018 SRC-02-00051 SRC-02-00134 SRC-02-00052 SRC-02-00057
+keyword,D16,What does a completeness check mean in visual inspection?,1,1,1.0,SRC-02-00055 SRC-02-00058 SRC-02-00074 SRC-02-00084 SRC-02-00180
+keyword,D17,Why can accuracy be a misleading score when one class is much rarer than the others?,20,0,0.05,SRC-02-00144 SRC-02-00137 SRC-02-00109 SRC-02-00142 SRC-02-00108
+keyword,D18,Which models does the survey recommend for locating defects?,1,1,1.0,SRC-02-00186 SRC-02-00006 SRC-02-00158 SRC-02-00144 SRC-02-00024
+keyword,D19,What are the benefits and drawbacks of vision transformers compared with CNNs for inspection?,1,1,1.0,SRC-02-00176 SRC-01-00013 SRC-02-00147 SRC-02-00048 SRC-02-00031
+keyword,D20,How long does it take for a new vision model to reach industrial use?,8,0,0.125,SRC-02-00016 SRC-01-00099 SRC-02-00007 SRC-01-00012 SRC-02-00031
+embedding,D01,Why is checking products by eye not good enough for modern factories?,1,1,1.0,SRC-02-00012 SRC-01-00007 SRC-01-00006 SRC-01-00005 SRC-01-00013
+embedding,D02,What are the main parts of a typical machine vision inspection system?,1,1,1.0,SRC-01-00014 SRC-01-00013 SRC-02-00094 SRC-01-00007 SRC-02-00069
+embedding,D03,Why are ring-shaped LED lights popular for inspection?,1,1,1.0,SRC-01-00031 SRC-01-00030 SRC-01-00029 SRC-01-00032 SRC-01-00046
+embedding,D04,How can structured light be used to measure the 3D shape of an object?,1,1,1.0,SRC-01-00049 SRC-01-00050 SRC-01-00051 SRC-01-00037 SRC-01-00064
+embedding,D05,What does a polarizer do in an inspection setup?,2,1,0.5,SRC-01-00059 SRC-01-00060 SRC-01-00061 SRC-02-00061 SRC-02-00012
+embedding,D06,Why would someone use a fisheye lens to inspect the inside of a pipe?,1,1,1.0,SRC-01-00087 SRC-01-00086 SRC-01-00088 SRC-01-00085 SRC-01-00084
+embedding,D07,Why do we remove noise from an image before analysing it?,1,1,1.0,SRC-01-00108 SRC-01-00107 SRC-01-00109 SRC-01-00115 SRC-01-00120
+embedding,D08,What is the difference between spatial domain and frequency domain image processing?,1,1,1.0,SRC-01-00110 SRC-01-00113 SRC-01-00111 SRC-01-00112 SRC-01-00114
+embedding,D09,What are the strengths and weaknesses of the local binary pattern for describing texture?,1,1,1.0,SRC-01-00131 SRC-01-00127 SRC-01-00137 SRC-01-00156 SRC-01-00138
+embedding,D10,"What jobs do the convolutional, pooling and fully connected layers do in a CNN?",1,1,1.0,SRC-01-00153 SRC-01-00154 SRC-02-00163 SRC-02-00167 SRC-01-00152
+embedding,D11,How can we train a defect classifier when we only have a few labelled pictures?,1,1,1.0,SRC-01-00166 SRC-01-00165 SRC-01-00122 SRC-01-00140 SRC-01-00164
+embedding,D12,Which object detectors are faster and which are more accurate: region-based ones or YOLO-style ones?,15,0,0.067,SRC-01-00172 SRC-01-00179 SRC-02-00147 SRC-02-00164 SRC-01-00180
+embedding,D13,When is an LSTM network useful for finding defects?,1,1,1.0,SRC-01-00213 SRC-01-00212 SRC-01-00211 SRC-01-00214 SRC-01-00215
+embedding,D14,What makes real-time inspection on a production line hard to achieve?,6,0,0.167,SRC-02-00012 SRC-02-00094 SRC-02-00013 SRC-02-00003 SRC-02-00040
+embedding,D15,What was the most common use case for deep learning inspection in the surveyed papers?,1,1,1.0,SRC-02-00058 SRC-02-00023 SRC-02-00051 SRC-02-00019 SRC-02-00041
+embedding,D16,What does a completeness check mean in visual inspection?,1,1,1.0,SRC-02-00056 SRC-02-00178 SRC-02-00057 SRC-02-00012 SRC-02-00003
+embedding,D17,Why can accuracy be a misleading score when one class is much rarer than the others?,4,1,0.25,SRC-02-00142 SRC-02-00133 SRC-02-00141 SRC-02-00107 SRC-02-00104
+embedding,D18,Which models does the survey recommend for locating defects?,over 50,0,0,SRC-02-00114 SRC-02-00053 SRC-02-00113 SRC-02-00054 SRC-02-00057
+embedding,D19,What are the benefits and drawbacks of vision transformers compared with CNNs for inspection?,2,1,0.5,SRC-02-00173 SRC-02-00168 SRC-02-00175 SRC-02-00188 SRC-02-00177
+embedding,D20,How long does it take for a new vision model to reach industrial use?,1,1,1.0,SRC-02-00193 SRC-02-00010 SRC-02-00094 SRC-02-00187 SRC-01-00013
+hybrid,D01,Why is checking products by eye not good enough for modern factories?,1,1,1.0,SRC-01-00007 SRC-01-00005 SRC-01-00006 SRC-02-00004 SRC-02-00012
+hybrid,D02,What are the main parts of a typical machine vision inspection system?,1,1,1.0,SRC-01-00014 SRC-01-00008 SRC-01-00082 SRC-01-00013 SRC-02-00097
+hybrid,D03,Why are ring-shaped LED lights popular for inspection?,1,1,1.0,SRC-01-00031 SRC-01-00030 SRC-02-00012 SRC-01-00070 SRC-01-00072
+hybrid,D04,How can structured light be used to measure the 3D shape of an object?,1,1,1.0,SRC-01-00051 SRC-01-00049 SRC-01-00050 SRC-01-00048 SRC-01-00070
+hybrid,D05,What does a polarizer do in an inspection setup?,1,1,1.0,SRC-01-00060 SRC-02-00057 SRC-02-00012 SRC-01-00058 SRC-01-00006
+hybrid,D06,Why would someone use a fisheye lens to inspect the inside of a pipe?,1,1,1.0,SRC-01-00086 SRC-01-00087 SRC-01-00085 SRC-01-00088 SRC-01-00089
+hybrid,D07,Why do we remove noise from an image before analysing it?,1,1,1.0,SRC-01-00108 SRC-01-00115 SRC-01-00058 SRC-01-00107 SRC-01-00120
+hybrid,D08,What is the difference between spatial domain and frequency domain image processing?,1,1,1.0,SRC-01-00110 SRC-01-00112 SRC-01-00111 SRC-01-00113 SRC-01-00109
+hybrid,D09,What are the strengths and weaknesses of the local binary pattern for describing texture?,1,1,1.0,SRC-01-00131 SRC-01-00137 SRC-01-00128 SRC-01-00157 SRC-01-00135
+hybrid,D10,"What jobs do the convolutional, pooling and fully connected layers do in a CNN?",1,1,1.0,SRC-01-00154 SRC-01-00153 SRC-02-00198 SRC-01-00178 SRC-01-00210
+hybrid,D11,How can we train a defect classifier when we only have a few labelled pictures?,1,1,1.0,SRC-01-00166 SRC-01-00140 SRC-01-00165 SRC-01-00105 SRC-02-00047
+hybrid,D12,Which object detectors are faster and which are more accurate: region-based ones or YOLO-style ones?,6,0,0.167,SRC-01-00172 SRC-01-00171 SRC-02-00163 SRC-01-00180 SRC-02-00146
+hybrid,D13,When is an LSTM network useful for finding defects?,1,1,1.0,SRC-01-00213 SRC-01-00214 SRC-01-00212 SRC-01-00216 SRC-01-00211
+hybrid,D14,What makes real-time inspection on a production line hard to achieve?,1,1,1.0,SRC-01-00233 SRC-01-00007 SRC-01-00232 SRC-02-00178 SRC-01-00016
+hybrid,D15,What was the most common use case for deep learning inspection in the surveyed papers?,3,1,0.333,SRC-02-00051 SRC-02-00018 SRC-02-00058 SRC-02-00022 SRC-02-00092
+hybrid,D16,What does a completeness check mean in visual inspection?,1,1,1.0,SRC-02-00056 SRC-02-00061 SRC-02-00055 SRC-02-00075 SRC-02-00057
+hybrid,D17,Why can accuracy be a misleading score when one class is much rarer than the others?,7,0,0.143,SRC-02-00142 SRC-02-00109 SRC-02-00144 SRC-02-00108 SRC-02-00100
+hybrid,D18,Which models does the survey recommend for locating defects?,12,0,0.083,SRC-02-00024 SRC-02-00023 SRC-01-00163 SRC-01-00167 SRC-01-00125
+hybrid,D19,What are the benefits and drawbacks of vision transformers compared with CNNs for inspection?,1,1,1.0,SRC-02-00176 SRC-02-00168 SRC-02-00188 SRC-02-00187 SRC-02-00012
+hybrid,D20,How long does it take for a new vision model to reach industrial use?,1,1,1.0,SRC-02-00187 SRC-02-00010 SRC-02-00050 SRC-01-00012 SRC-02-00009
