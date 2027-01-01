@@ -18,7 +18,7 @@
 |---|---|
 | Topic 2 | RAG was planned from the start (ADR-01). NFR3 asks for a relevant passage in the top 5 results for at least 80% of questions |
 | Topic 3 data | `data/pipeline_v1/documents/prepared_text.jsonl`, 711 chunks, unchanged |
-| Topic 4 gate | **GO WITH CONDITIONS.** C1: the 276 reference-list and back-matter chunks stay out of the index, which leaves 435. P2: four more flattened tables now give a warning, ten in total |
+| Topic 4 gate | **GO WITH CONDITIONS.** C1: the 276 reference-list and back-matter chunks stay out of the index, which leaves 435. P2: 19 more chunks with flattened tables now give a warning, 25 in total |
 | Topic 5 model | **SELECTED: `gemini-3.1-flash-lite`**, same settings |
 | Topic 6 V1 | **Accepted for Topic 7.** 9/10 on the Topic 5 items with hand-picked passages; 8/8 security cases passed |
 | V1 smoke test | One question answered, one injection stopped before the model, and all V1 files match the Topic 6 version record |
@@ -27,7 +27,7 @@
 
 | Design element | Record |
 |---|---|
-| Current limitation | V1 needs the caller to choose the passages. With only a question it answers **0 of 10** items, so a learner cannot use it alone |
+| Current limitation | V1 needs the caller to choose the passages. With only a question it answers **none of the 8 in-scope** items, so a learner cannot use it alone |
 | Proposed enhancement | Search the 435 approved chunks for each question (RAG), plus prompt V4 for the three weak points found in Topic 6 |
 | Engineering justification | FR1 and FR2 need answers from the papers, and ADR-01 chose retrieval for this. An agent is not needed: the steps are always the same |
 | Integration point | Between the V1 question checks and the V1 evidence check |
@@ -61,12 +61,12 @@
 | Step | Choice | Reason |
 |---|---|---|
 | Embedding model | `all-MiniLM-L6-v2`, 384 numbers per chunk | Free, small, and runs without a GPU or an API |
-| Vector store | Chroma, saved in a local folder | Simple to use, and single chunks can be added or replaced later (NFR4) |
+| Vector store | Chroma, saved in a local folder | Simple to use and free. The index is rebuilt automatically if the corpus or the settings change, which took @@BUILD@@ s |
 | Keyword search | BM25 | Finds exact technical words that an embedding can miss |
 | Joining the two | Reciprocal rank fusion: a chunk scores 1 / (60 + rank) in each list | Needs only the ranks, so the two kinds of score do not have to be compared |
 | Text preparation | Abbreviations such as AVI and DL are written in full. For the embedding, 200 characters of the neighbouring chunks are added | Learners do not use the papers' abbreviations, and chunks can end in the middle of a sentence |
 | Passages for the model | The top 5, plus the chunk that follows each of the best three | Completes cut sentences. At most 8 passages, inside the V1 limit of 4,000 characters |
-| Minimum similarity | 0.25 | Separates off-topic questions from machine-vision questions |
+| Minimum similarity | 0.15 | Stops clearly off-topic questions before the model. The model checks the scope of the rest, as in V1 |
 
 **ADR-05 (new): local hybrid search with MiniLM, BM25 and Chroma.** Alternatives: keyword search only, embedding search only, a hosted embedding API. Trade-off accepted: a small general model instead of a stronger hosted one, in exchange for no cost and no extra service.
 
@@ -74,13 +74,16 @@
 
 | Method | Hit@5 | MRR (1.0 = the right chunk is always first) |
 |---|---|---|
-| Keyword | 16/20 | 0.654 |
-| Embedding | 18/20 | 0.821 |
-| **Hybrid** | **19/20 (95%)** | **0.881** |
+| Keyword | 16/20 | 0.650 |
+| Embedding | 17/20 | 0.774 |
+| **Hybrid** | **17/20 (85%)** | **0.836** |
 
-Hybrid is used because it has the most hits. The one miss is D18, which asks about "locating defects" while the paper writes "localization tasks". The search was set up with these questions, so this is a development figure. Topic 8 measures Hit@5 on 40 new questions.
+Rule: most hits, then the highest MRR. Hybrid and embedding tie on hits, and hybrid puts the right chunk higher, so **hybrid is used**. It meets the NFR3 target of 80%.
 
-**Minimum similarity:** the best chunk scored 0.37 or more for all 25 machine-vision questions and 0.14 or less for the five off-topic ones. The limit of 0.25 is between them.
+- **Missed:** D12, D17 and D18. In D18 the question says "locating defects" while the paper writes "localization tasks".
+- **Development figure:** the search was set up with these questions and also tried on the Topic 5 items. Topic 8 measures Hit@5 on 40 new questions.
+
+**Minimum similarity:** all 25 full machine-vision questions scored 0.37 or more and the five off-topic ones 0.145 or less. Very short questions score lower: four of five pass the 0.15 limit, and "What is Canny?" (0.12) is wrongly stopped. Asking in a full sentence avoids this.
 
 ### 2.2 Prompt V4
 

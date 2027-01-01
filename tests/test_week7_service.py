@@ -99,7 +99,7 @@ def test_off_topic_questions_stop_and_machine_vision_questions_continue():
         assert ask(q["question"])[0]["model_called"], q["id"]
 
 
-@pytest.mark.parametrize("question", ["What is AOI?", "What is AXI?", "CCD vs CMOS?", "Explain YOLO"])
+@pytest.mark.parametrize("question", ["What is LeNet?", "What is entropy?", "What is AOI?", "What is AXI?", "CCD vs CMOS?", "Explain YOLO"])
 def test_short_questions_reach_the_model(question):
     assert ask(question)[0]["model_called"]
 

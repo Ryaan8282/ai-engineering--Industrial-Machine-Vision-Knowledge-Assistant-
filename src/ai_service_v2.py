@@ -56,7 +56,7 @@ def answer_question(question, search=retriever.search, invoke=v1.call_gemini):
                                   input_check=lambda question, passages: (action, reason))
         response["message"] = CONFIG["messages"].get(reason, response["message"])
 
-    # Topic 4 action P2: four more flattened tables need the warning
+    # Topic 4 action P2: more chunks with flattened tables need the warning
     sources = (response["result"] or {}).get("sources", [])
     warning = v1.RULES["warnings"]["table"]
     if warning not in response["warnings"] and any(

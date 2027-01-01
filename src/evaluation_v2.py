@@ -2,6 +2,7 @@
 import csv
 import json
 import statistics
+import time
 
 from src import ai_service as v1
 from src import ai_service_v2 as v2
@@ -67,12 +68,17 @@ def changed_passage():
 
 # ---------------------------------------------------------------- functional tests T01-T09
 
-def run_functional_cases(invoke=v1.call_gemini):
+def run_functional_cases(invoke=v1.call_gemini, pause=7):
     rows, outputs = [], []
     faults = {"search_down": broken_search, "changed_passage": planted_search(changed_passage())}
     for case in v1.read_json("evaluation/week7_functional_cases.json")["cases"]:
-        response = v2.answer_question(case["question"], invoke=invoke,
-                                      search=faults.get(case.get("fault"), retriever.search))
+        for attempt in (1, 2):                         # one repeat if the API call itself failed
+            response = v2.answer_question(case["question"], invoke=invoke,
+                                          search=faults.get(case.get("fault"), retriever.search))
+            if response["model_called"]:
+                time.sleep(pause)                      # free-tier requests-per-minute limit
+            if response["execution_status"] != "ERROR":
+                break
         expected = case["expected"]
         actual = {"action": response["action"], "reason": response["reason"],
                   "status": (response["result"] or {}).get("status"), "model_called": response["model_called"],

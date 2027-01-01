@@ -28,9 +28,14 @@
     "next_chunks_added": 3,
     "candidates": 50,
     "rrf_constant": 60,
-    "min_similarity": 0.25
+    "min_similarity": 0.15
   },
-  "table_record_ids_added": ["SRC-01-00053", "SRC-02-00080", "SRC-02-00085", "SRC-02-00090"],
+  "table_record_ids_added": [
+    "SRC-01-00053", "SRC-01-00054", "SRC-01-00155", "SRC-01-00157", "SRC-01-00158",
+    "SRC-01-00159", "SRC-01-00190", "SRC-01-00191", "SRC-01-00192", "SRC-01-00193",
+    "SRC-01-00194", "SRC-01-00195", "SRC-01-00196", "SRC-02-00075", "SRC-02-00079",
+    "SRC-02-00080", "SRC-02-00085", "SRC-02-00086", "SRC-02-00090"
+  ],
   "messages": {
     "search_error": "The document search is not available right now. Please try again later."
   }

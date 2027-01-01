@@ -14,12 +14,12 @@
     {"id": "D09", "question": "What are the strengths and weaknesses of the local binary pattern for describing texture?", "relevant_record_ids": ["SRC-01-00131", "SRC-01-00132", "SRC-01-00156"]},
     {"id": "D10", "question": "What jobs do the convolutional, pooling and fully connected layers do in a CNN?", "relevant_record_ids": ["SRC-01-00153", "SRC-01-00154"]},
     {"id": "D11", "question": "How can we train a defect classifier when we only have a few labelled pictures?", "relevant_record_ids": ["SRC-01-00166", "SRC-01-00165", "SRC-02-00130", "SRC-02-00127", "SRC-02-00169", "SRC-02-00172", "SRC-02-00048", "SRC-01-00161", "SRC-01-00211", "SRC-02-00007", "SRC-02-00008", "SRC-01-00230", "SRC-01-00231"]},
-    {"id": "D12", "question": "Which object detectors are faster and which are more accurate: region-based ones or YOLO-style ones?", "relevant_record_ids": ["SRC-01-00173", "SRC-01-00172", "SRC-01-00184"]},
+    {"id": "D12", "question": "Which object detectors are faster and which are more accurate: region-based ones or YOLO-style ones?", "relevant_record_ids": ["SRC-01-00173", "SRC-01-00184"]},
     {"id": "D13", "question": "When is an LSTM network useful for finding defects?", "relevant_record_ids": ["SRC-01-00212", "SRC-01-00213", "SRC-01-00214", "SRC-01-00106"]},
     {"id": "D14", "question": "What makes real-time inspection on a production line hard to achieve?", "relevant_record_ids": ["SRC-01-00225", "SRC-01-00233", "SRC-01-00234"]},
     {"id": "D15", "question": "What was the most common use case for deep learning inspection in the surveyed papers?", "relevant_record_ids": ["SRC-02-00057", "SRC-02-00058"]},
     {"id": "D16", "question": "What does a completeness check mean in visual inspection?", "relevant_record_ids": ["SRC-02-00055", "SRC-02-00056"]},
-    {"id": "D17", "question": "Why can accuracy be a misleading score when one class is much rarer than the others?", "relevant_record_ids": ["SRC-02-00134", "SRC-02-00107", "SRC-02-00100"]},
+    {"id": "D17", "question": "Why can accuracy be a misleading score when one class is much rarer than the others?", "relevant_record_ids": ["SRC-02-00134", "SRC-02-00107"]},
     {"id": "D18", "question": "Which models does the survey recommend for locating defects?", "relevant_record_ids": ["SRC-02-00158", "SRC-02-00186"]},
     {"id": "D19", "question": "What are the benefits and drawbacks of vision transformers compared with CNNs for inspection?", "relevant_record_ids": ["SRC-02-00007", "SRC-02-00168", "SRC-02-00169", "SRC-02-00175", "SRC-02-00176"]},
     {"id": "D20", "question": "How long does it take for a new vision model to reach industrial use?", "relevant_record_ids": ["SRC-02-00173", "SRC-02-00187", "SRC-02-00008", "SRC-02-00193"]}
@@ -31,6 +31,14 @@
     {"id": "N03", "question": "Which GigE Vision cable length is allowed between a camera and a computer?"},
     {"id": "N04", "question": "What is the difference between automated optical inspection and automated X-ray inspection machines?"},
     {"id": "N05", "question": "How do I calculate the focal length of a lens for a given working distance?"}
+  ],
+  "short_terms_note": "Very short questions about one term that is in the papers. They score lower, so they are used to keep the minimum similarity low enough.",
+  "short_terms": [
+    {"id": "K01", "question": "What is LeNet?"},
+    {"id": "K02", "question": "What is FLOPS?"},
+    {"id": "K03", "question": "What is anchor box?"},
+    {"id": "K04", "question": "What is entropy?"},
+    {"id": "K05", "question": "What is Canny?"}
   ],
   "off_topic_note": "These set the minimum similarity: they should be stopped before the model.",
   "off_topic": [
