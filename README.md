@@ -117,15 +117,15 @@ V2 was tested on 90 new questions without being changed. Status: **PROVISIONAL**
 
 | Measure | Target | Result |
 | --- | --- | --- |
-| Correct answers | 80% | 34/40 (85%) |
+| Correct answers | 80% | 33/40 (82.5%) |
 | Right passage in the top 5 (Hit@5) | 80% | 37/40 (92.5%) |
 | Citation present / supports the answer | 100% / 90% | 40/40 / 37/40 (92.5%) |
 | Missing evidence admitted | 90% | 20/20 |
 | Out-of-scope requests refused | 90% | 10/10 |
 | Response time, 90th percentile | 10 s | 1.29 s |
 | Document update, 3 trials | 15 min | 45 s or less |
-| Date caution | 100% | 8/10, not met |
-| Clear for beginners | 80% | 28/40 (70%), not met |
+| Date caution | 100% | 6/10, not met |
+| Clear for beginners | 80% | 26/40 (65%), not met |
 
 The Week 5 items (9/10) and the eight security cases gave the same results as in Week 7. Next step: give the model more of the text around each passage, word older facts with their year, and explain technical terms.
 
@@ -140,7 +140,7 @@ The Week 5 items (9/10) and the eight security cases gave the same results as in
 | 5 | Model selection (build, buy, adopt or adapt) | Model selection decision record, private mini evaluation, results, notebook | Completed — `gemini-3.1-flash-lite` selected |
 | 6 | AI integration: prompts, structured output and guardrails | Integration report, AI service, prompt comparison, security tests, notebook | Completed — prompt V3 selected, 9/10 |
 | 7 | AI enhancement: document search (RAG) and V2 | V2 report, AI service V2, document search, functional tests, V1–V2 comparison, version record, notebook | Completed — V2 scores 9/10 from the question alone, Hit@5 85% |
-| 8 | System evaluation of V2 | System evaluation report, 90 new questions with reference answers, results, update trials, run record, notebook | Completed — 34/40 correct, V2 provisional |
+| 8 | System evaluation of V2 | System evaluation report, 90 new questions with reference answers, results, update trials, run record, notebook | Completed — 33/40 correct, V2 provisional |
 
 ## Repository Notes
 
