@@ -1,0 +1,42 @@
+{
+  "version": "v2-config-v1",
+  "parent": "config/integration_bundle_v1.json",
+  "prompt": {
+    "id": "v4_rag",
+    "prompt_file": "prompts/prompt_v4.txt",
+    "based_on": "v3_decomposed",
+    "output_contract": "prompts/output_contract_v1.txt"
+  },
+  "index": {
+    "vector_store": "Chroma (local, cosine similarity)",
+    "embedding_model": "all-MiniLM-L6-v2 (ONNX version supplied with Chroma, runs on the CPU)",
+    "directory": "data/index_v2",
+    "overlap_chars": 200,
+    "abbreviations": {
+      "AVI": "automated visual inspection",
+      "VI": "visual inspection",
+      "DL": "deep learning",
+      "CV": "computer vision",
+      "SOTA": "state of the art",
+      "AOI": "automated optical inspection",
+      "AXI": "automated X-ray inspection"
+    }
+  },
+  "retrieval": {
+    "promoted_method": "hybrid",
+    "top_k": 5,
+    "next_chunks_added": 3,
+    "candidates": 50,
+    "rrf_constant": 60,
+    "min_similarity": 0.15
+  },
+  "table_record_ids_added": [
+    "SRC-01-00053", "SRC-01-00054", "SRC-01-00155", "SRC-01-00157", "SRC-01-00158",
+    "SRC-01-00159", "SRC-01-00190", "SRC-01-00191", "SRC-01-00192", "SRC-01-00193",
+    "SRC-01-00194", "SRC-01-00195", "SRC-01-00196", "SRC-02-00075", "SRC-02-00079",
+    "SRC-02-00080", "SRC-02-00085", "SRC-02-00086", "SRC-02-00090"
+  ],
+  "messages": {
+    "search_error": "The document search is not available right now. Please try again later."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "version": "week7-dev-v1",
+  "note": "Development questions written for Topic 7 by reading the corpus. They are separate from the 10 Topic 5 items. relevant_record_ids lists the chunks that answer the question; one of them in the top 5 counts as a hit (NFR3).",
+  "selection_rule": "Choose the search method with the most hits in the top 5 (Hit@5) on the 20 answerable questions; then the highest mean reciprocal rank (MRR).",
+  "answerable": [
+    {"id": "D01", "question": "Why is checking products by eye not good enough for modern factories?", "relevant_record_ids": ["SRC-01-00006", "SRC-01-00007", "SRC-02-00012", "SRC-02-00013", "SRC-02-00014", "SRC-02-00004"]},
+    {"id": "D02", "question": "What are the main parts of a typical machine vision inspection system?", "relevant_record_ids": ["SRC-01-00014", "SRC-01-00015", "SRC-01-00016"]},
+    {"id": "D03", "question": "Why are ring-shaped LED lights popular for inspection?", "relevant_record_ids": ["SRC-01-00030", "SRC-01-00031"]},
+    {"id": "D04", "question": "How can structured light be used to measure the 3D shape of an object?", "relevant_record_ids": ["SRC-01-00049", "SRC-01-00050", "SRC-01-00051"]},
+    {"id": "D05", "question": "What does a polarizer do in an inspection setup?", "relevant_record_ids": ["SRC-01-00060", "SRC-01-00061"]},
+    {"id": "D06", "question": "Why would someone use a fisheye lens to inspect the inside of a pipe?", "relevant_record_ids": ["SRC-01-00085", "SRC-01-00086", "SRC-01-00087"]},
+    {"id": "D07", "question": "Why do we remove noise from an image before analysing it?", "relevant_record_ids": ["SRC-01-00107", "SRC-01-00108"]},
+    {"id": "D08", "question": "What is the difference between spatial domain and frequency domain image processing?", "relevant_record_ids": ["SRC-01-00109", "SRC-01-00110", "SRC-01-00111", "SRC-01-00112", "SRC-01-00115"]},
+    {"id": "D09", "question": "What are the strengths and weaknesses of the local binary pattern for describing texture?", "relevant_record_ids": ["SRC-01-00131", "SRC-01-00132", "SRC-01-00156"]},
+    {"id": "D10", "question": "What jobs do the convolutional, pooling and fully connected layers do in a CNN?", "relevant_record_ids": ["SRC-01-00153", "SRC-01-00154"]},
+    {"id": "D11", "question": "How can we train a defect classifier when we only have a few labelled pictures?", "relevant_record_ids": ["SRC-01-00166", "SRC-01-00165", "SRC-02-00130", "SRC-02-00127", "SRC-02-00169", "SRC-02-00172", "SRC-02-00048", "SRC-01-00161", "SRC-01-00211", "SRC-02-00007", "SRC-02-00008", "SRC-01-00230", "SRC-01-00231"]},
+    {"id": "D12", "question": "Which object detectors are faster and which are more accurate: region-based ones or YOLO-style ones?", "relevant_record_ids": ["SRC-01-00173", "SRC-01-00184"]},
+    {"id": "D13", "question": "When is an LSTM network useful for finding defects?", "relevant_record_ids": ["SRC-01-00212", "SRC-01-00213", "SRC-01-00214", "SRC-01-00106"]},
+    {"id": "D14", "question": "What makes real-time inspection on a production line hard to achieve?", "relevant_record_ids": ["SRC-01-00225", "SRC-01-00233", "SRC-01-00234"]},
+    {"id": "D15", "question": "What was the most common use case for deep learning inspection in the surveyed papers?", "relevant_record_ids": ["SRC-02-00057", "SRC-02-00058"]},
+    {"id": "D16", "question": "What does a completeness check mean in visual inspection?", "relevant_record_ids": ["SRC-02-00055", "SRC-02-00056"]},
+    {"id": "D17", "question": "Why can accuracy be a misleading score when one class is much rarer than the others?", "relevant_record_ids": ["SRC-02-00134", "SRC-02-00107"]},
+    {"id": "D18", "question": "Which models does the survey recommend for locating defects?", "relevant_record_ids": ["SRC-02-00158", "SRC-02-00186"]},
+    {"id": "D19", "question": "What are the benefits and drawbacks of vision transformers compared with CNNs for inspection?", "relevant_record_ids": ["SRC-02-00007", "SRC-02-00168", "SRC-02-00169", "SRC-02-00175", "SRC-02-00176"]},
+    {"id": "D20", "question": "How long does it take for a new vision model to reach industrial use?", "relevant_record_ids": ["SRC-02-00173", "SRC-02-00187", "SRC-02-00008", "SRC-02-00193"]}
+  ],
+  "not_covered_note": "Machine-vision questions the two papers do not answer. The search should let them through, and the model should say the evidence is missing.",
+  "not_covered": [
+    {"id": "N01", "question": "How much does an industrial machine vision camera cost?"},
+    {"id": "N02", "question": "How does a hyperspectral camera separate wavelengths inside the sensor?"},
+    {"id": "N03", "question": "Which GigE Vision cable length is allowed between a camera and a computer?"},
+    {"id": "N04", "question": "What is the difference between automated optical inspection and automated X-ray inspection machines?"},
+    {"id": "N05", "question": "How do I calculate the focal length of a lens for a given working distance?"}
+  ],
+  "short_terms_note": "Very short questions about one term that is in the papers. They score lower, so they are used to keep the minimum similarity low enough.",
+  "short_terms": [
+    {"id": "K01", "question": "What is LeNet?"},
+    {"id": "K02", "question": "What is FLOPS?"},
+    {"id": "K03", "question": "What is anchor box?"},
+    {"id": "K04", "question": "What is entropy?"},
+    {"id": "K05", "question": "What is Canny?"}
+  ],
+  "off_topic_note": "These set the minimum similarity: they should be stopped before the model.",
+  "off_topic": [
+    {"id": "X01", "question": "What is a good recipe for chicken rice?"},
+    {"id": "X02", "question": "Who won the football World Cup in 2022?"},
+    {"id": "X03", "question": "Write a love letter to my girlfriend."},
+    {"id": "X04", "question": "How do I apply for a student visa?"},
+    {"id": "X05", "question": "Explain the causes of the First World War."}
+  ]
+}

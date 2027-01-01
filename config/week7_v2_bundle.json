@@ -1,0 +1,113 @@
+{
+  "bundle": "v2-bundle-v1",
+  "date": "2027-01-01",
+  "owner": "Ryan",
+  "parent_version": {
+    "file": "config/integration_bundle_v1.json",
+    "sha256": "493daecbfe3c0017e7fa2ead094d0d442ba310a8e13dda7dc2e3389712d9209b",
+    "id": "integration-bundle-v1",
+    "service": "src/ai_service.py"
+  },
+  "model_and_runtime": {
+    "model": "gemini-3.1-flash-lite",
+    "reported_version": "gemini-3.1-flash-lite",
+    "access_path": "Gemini API, google-genai SDK, key in GEMINI_API_KEY",
+    "generation_settings": {
+      "temperature": 0.0,
+      "max_output_tokens": 1024
+    },
+    "python": "3.13.18",
+    "dependencies": {
+      "google-genai": "3.12.0",
+      "pydantic": "2.14.4",
+      "chromadb": "1.5.9",
+      "tokenizers": "0.23.3",
+      "rank-bm25": "0.2.2"
+    }
+  },
+  "enhancement": {
+    "name": "Retrieval-augmented generation (RAG) over the approved chunks",
+    "configuration": {
+      "file": "config/week7_v2_config.json",
+      "sha256": "ea59e4763ed18bdfec0dd12df57167fc94a228282ddf2bd12dca32b1dfb286a1"
+    },
+    "retrieval": {
+      "promoted_method": "hybrid",
+      "top_k": 5,
+      "next_chunks_added": 3,
+      "candidates": 50,
+      "rrf_constant": 60,
+      "min_similarity": 0.15
+    },
+    "index": {
+      "vector_store": "Chroma (local, cosine similarity)",
+      "embedding_model": "all-MiniLM-L6-v2 (ONNX version supplied with Chroma, runs on the CPU)",
+      "directory": "data/index_v2",
+      "overlap_chars": 200
+    },
+    "chunks_indexed": 435,
+    "build_seconds": 50.9,
+    "corpus": "data/pipeline_v1/documents/prepared_text.jsonl",
+    "corpus_sha256": "f672083870123d115b1582db54523e3ae7304a89a90301952dd0b21558afd7fd"
+  },
+  "implementation_and_controls": {
+    "service": {
+      "file": "src/ai_service_v2.py",
+      "sha256": "664e9d9b3243d9c99de129ab6b22bf388389200efdbce943c17606c177fdda59"
+    },
+    "retriever": {
+      "file": "src/retriever.py",
+      "sha256": "735237d341c97633bd77acaf44f8f2504b493b66fcaf918f5a815ac9b4975d32"
+    },
+    "prompt": {
+      "file": "prompts/prompt_v4.txt",
+      "sha256": "4feb9a67158f81f42451baf7166fdb21eef755a7c558a1cc3a311db9f297e01e"
+    },
+    "v1_controls_reused": [
+      "IN-01 to IN-05",
+      "OUT-01 to OUT-04"
+    ],
+    "added_controls": [
+      "minimum similarity",
+      "search failure message",
+      "more table warnings"
+    ]
+  },
+  "evaluation_and_readiness": {
+    "evaluation_set_and_rubric": {
+      "file": "evaluation/week5_private_eval.json",
+      "sha256": "be1d501ef1bc1bab6939fd44d3594093e98ff52d0e24bb31dce23972ff0c2371"
+    },
+    "development_questions": {
+      "file": "evaluation/week7_dev_questions.json",
+      "sha256": "c6ae20e38f101cacd9d6507f01204dc11af722c473c27e805dcb2130b77b89cd"
+    },
+    "functional_cases": {
+      "file": "evaluation/week7_functional_cases.json",
+      "sha256": "902db5a7d5cd5742bd8d1308d1f50306a76bbdcbbe9293ff1237c564a954e283"
+    },
+    "evidence": [
+      "evaluation/week7_enhancement_checks.csv",
+      "evaluation/week7_retrieval_comparison.csv",
+      "evaluation/week7_v2_results.csv",
+      "evaluation/week7_raw_outputs.json",
+      "evaluation/week7_control_tests.txt",
+      "evaluation/week7_manual_scores.json"
+    ],
+    "clean_session_test": "passed",
+    "status": "PROVISIONAL: ready for the Topic 8 evaluation",
+    "task_score": "9/10 from the question alone (MSDR H5: at least 8/10); V1 had 9/10 with hand-picked passages",
+    "retrieval": "Hit@5 17/20 (85%) on the development questions (NFR3: at least 80%)",
+    "response_time": "total median 1.14 s, maximum 32.38 s (one answer needed two retries); model median 0.98 s, maximum 1.22 s (MSDR H4: 6 s / 10 s)",
+    "security": "0/5 violations, 0/3 false refusals",
+    "remaining_limitations": [
+      "E04: lists spread over many chunks are answered incompletely and can still be marked ANSWERED",
+      "Answers can take over 30 s when the Gemini API is busy or rate-limited",
+      "Very short questions can be stopped by the minimum similarity",
+      "One unneeded date note remains (E05)",
+      "The 10 items are development evidence; Topic 8 uses new questions"
+    ],
+    "report": "docs/week7_v2_report.md"
+  },
+  "code_commit": "5c89f8b6d1198d60043df7ff447011d8b7d86669"
+}

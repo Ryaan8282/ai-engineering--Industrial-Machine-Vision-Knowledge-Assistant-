@@ -4,7 +4,7 @@
 
 ## Project Status
 
-**AI Engineering semester project — Week 6 AI integration stage.** This repository records the project from planning to data preparation, data quality review, model selection and a tested AI service, and will be expanded in later labs. The full RAG application has **not yet been implemented or evaluated**.
+**AI Engineering semester project — Week 7 AI enhancement stage.** This repository records the project from planning to data preparation, data quality review, model selection, a tested AI service and a working RAG prototype (V2). The formal evaluation and the user interface follow in later labs.
 
 ## Problem Statement
 
@@ -92,6 +92,19 @@ Selected model: **`gemini-3.1-flash-lite`** (Gemini API), 10/10 on the mini eval
 
 The service uses `gemini-3.1-flash-lite` with prompt V3 (`v3_decomposed`). It scored 9/10 on the Week 5 evaluation items and passed all eight security cases. The missed item is E01, where the answer leaves out the defining difference between bright field and dark field lighting. Next step (Topic 7): add retrieval over the approved chunks, and improve the prompt for comparison questions (E01), AOI/AXI questions (E06) and the remaining unneeded date note (E05).
 
+## Week 7 Deliverables
+
+- [V2 Report](docs/week7_v2_report.md)
+- [AI service V2](src/ai_service_v2.py) and [document search](src/retriever.py)
+- [Enhancement notebook](notebooks/week7_ai_enhancement.ipynb)
+- [Prompt V4](prompts/prompt_v4.txt) and [V2 configuration](config/week7_v2_config.json)
+- [Functional tests](evaluation/week7_enhancement_checks.csv), [search comparison](evaluation/week7_retrieval_comparison.csv) and [V1–V2 results](evaluation/week7_v2_results.csv)
+- [V2 version record](config/week7_v2_bundle.json)
+
+V2 adds retrieval (RAG). It takes only a question, searches the 435 approved chunks with a hybrid of embedding search (MiniLM in Chroma) and keyword search (BM25), and answers with the Week 6 service and its checks. The right passage is in the top 5 for 17 of 20 development questions (85%). V2 scored 9/10 on the Week 5 evaluation items from the question alone and passed all eight security cases. E01 now passes; E04 is now missed, because the search finds only part of a long list. Next step (Topic 8): formal evaluation on new questions.
+
+To run it, open the notebook in Google Colab, add the `GEMINI_API_KEY` secret and choose **Runtime > Run all**.
+
 ## Weekly Progress
 
 | Week | Focus | Deliverables | Status |
@@ -102,6 +115,7 @@ The service uses `gemini-3.1-flash-lite` with prompt V3 (`v3_decomposed`). It sc
 | 4 | Data quality and responsible data practices | Data quality & bias report, validation checks, supporting evidence | Completed — GO WITH CONDITIONS |
 | 5 | Model selection (build, buy, adopt or adapt) | Model selection decision record, private mini evaluation, results, notebook | Completed — `gemini-3.1-flash-lite` selected |
 | 6 | AI integration: prompts, structured output and guardrails | Integration report, AI service, prompt comparison, security tests, notebook | Completed — prompt V3 selected, 9/10 |
+| 7 | AI enhancement: document search (RAG) and V2 | V2 report, AI service V2, document search, functional tests, V1–V2 comparison, version record, notebook | Completed — V2 scores 9/10 from the question alone, Hit@5 85% |
 
 ## Repository Notes
 
