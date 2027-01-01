@@ -22,7 +22,7 @@ _Last updated: 1 Jan 2027_
 
 ## Open issues
 - **Chunk count:** settled at **711** (SRC-01 380, SRC-02 331) by rerunning the pipeline. The Week 3 write-up and proposal quote 663 from an earlier run.
-- **Non-content chunks:** 256 of 711 chunks (36%) are reference lists or back matter. Tag and exclude them before indexing (Topic 4 condition P1).
+- **Non-content chunks:** 276 of 711 chunks (256 found automatically, 20 by hand) are reference lists or back matter. They are listed in `config/approved_evidence_v1.json` and blocked as evidence; exclude them from the Topic 7 index (Topic 4 condition P1).
 - **Tables:** numeric tables are flattened in extraction. The Topic 6 service adds a warning when an answer uses one (Topic 4 P2).
 - **Comparison answers:** E01 leaves out the defining difference between bright field and dark field lighting. Improve the prompt in Topic 7 and re-run the 10 items.
 - **AOI/AXI:** neither source covers them. Route these questions to the insufficient-evidence answer.

@@ -90,7 +90,7 @@ Selected model: **`gemini-3.1-flash-lite`** (Gemini API), 10/10 on the mini eval
 - [Configuration comparison](evaluation/week6_prompt_context_comparison.csv), [security tests](evaluation/week6_security_tests.csv) and [integration results](evaluation/week6_integration_results.csv)
 - [Integration bundle](config/integration_bundle_v1.json)
 
-The service uses `gemini-3.1-flash-lite` with prompt V3 (`v3_decomposed`). It scored 9/10 on the Week 5 evaluation items and passed all eight security cases. The missed item is E01, where the answer leaves out the defining difference between bright field and dark field lighting. Next step (Topic 7): add retrieval over the approved chunks and improve the prompt for comparison questions.
+The service uses `gemini-3.1-flash-lite` with prompt V3 (`v3_decomposed`). It scored 9/10 on the Week 5 evaluation items and passed all eight security cases. The missed item is E01, where the answer leaves out the defining difference between bright field and dark field lighting. Next step (Topic 7): add retrieval over the approved chunks, and improve the prompt for comparison questions (E01), AOI/AXI questions (E06) and the remaining unneeded date note (E05).
 
 ## Weekly Progress
 

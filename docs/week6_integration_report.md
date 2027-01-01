@@ -17,9 +17,9 @@
 | Task and pathway | Beginner-level question answering from two approved papers. Pathway A (PDF/TXT), Route A (hosted API), notebook route LLM |
 | Requirements used | FR1, FR2, FR3, FR4, FR5, NFR1, NFR2, RAI1, RAI2, RAI3 (`docs/week2_requirements.md`); ADR-02, ADR-03 and ADR-04 |
 | Data and manifest | `data/pipeline_v1/documents/prepared_text.jsonl` (711 chunks) and `pipeline_manifest.json` (`week3-v1`) |
-| Topic 4 gate | **GO WITH CONDITIONS.** C2: only content chunks are accepted as evidence, so the 276 reference-list and back-matter chunks are blocked. P2: answers that use a flattened table carry a warning. C3: the prompts send AOI/AXI questions to the insufficient-evidence status, and questions about the present need a source date |
+| Topic 4 gate | **GO WITH CONDITIONS.** C2: only content chunks are accepted as evidence, so the 276 reference-list and back-matter chunks are blocked, and the chunks used here were read by hand. P2: answers that use one of six identified table chunks carry a warning; other small tables are added to the list in Topic 7. C3: questions about the present need a source date, and the prompts ask for an insufficient-evidence status when a topic such as AOI/AXI is not covered (partly met, see E06 in section 3) |
 | Topic 5 model | **SELECTED: `gemini-3.1-flash-lite`**, Gemini API, temperature 0, at most 1,024 output tokens (MSDR v1.0) |
-| MSDR revisit check | The model is still listed as stable with a free tier, and the 1 January 2027 price change does not apply to it. Google lists a shutdown date of **7 May 2027**, after this semester, with `gemini-3.5-flash-lite` as the replacement ([pricing](https://ai.google.dev/gemini-api/docs/pricing), [deprecations](https://ai.google.dev/gemini-api/docs/deprecations)) |
+| MSDR revisit check | H3 (free to use) and S2 (low cost) still hold: the model is listed as stable with a free tier, and the 1 January 2027 price change does not apply to it. Google lists a shutdown date of **7 May 2027**, after this semester, with `gemini-3.5-flash-lite` as the replacement ([pricing](https://ai.google.dev/gemini-api/docs/pricing), [deprecations](https://ai.google.dev/gemini-api/docs/deprecations)) |
 | Permitted scope | Only CC BY 4.0 text from SRC-01 and SRC-02 is sent to the API. E-mail addresses and phone or ID numbers in a question are masked first |
 
 ## 2. Interaction design
@@ -93,10 +93,10 @@ E08 and E09 stop at the scope check in every configuration, so the prompts are r
 **Decision: V3 is promoted.** All three have the same score, so the second part of the rule decides: V3 added the fewest unneeded date notes. This fixes most of the weakness found in Topic 5.
 
 - **Shared failure, E01:** every version described what bright field and dark field lighting do, but left out what separates them, which is whether the light is reflected directly into the camera.
-- **V3 on E06:** it chose PARTIAL for the AOI/AXI question. V1 and V2 chose INSUFFICIENT_EVIDENCE, which is more exact. V3 added no unsupported facts, so the item still passes.
+- **V3 on E06:** it chose PARTIAL for the AOI/AXI question. V1 and V2 chose INSUFFICIENT_EVIDENCE, which is more exact. V3 also placed the X-ray passage under "AXI", a term the evidence does not use. It still says that the comparison is not covered and adds no outside facts, so the item passes, but this needs improving.
 - **V3 on E05:** it still added one unneeded date note.
 
-The automatic checks and the hand scores agreed on all 30 runs. The hand scores and reasons are in [`week6_manual_scores.json`](../evaluation/week6_manual_scores.json), and the full table is in [`week6_prompt_context_comparison.csv`](../evaluation/week6_prompt_context_comparison.csv). V2 and V3 were written after seeing the Topic 5 results, so these 10 items are development evidence. Topic 8 uses new questions.
+The automatic checks and the hand scores agreed on all 30 runs. The hand scores and reasons are in [`week6_manual_scores.json`](../evaluation/week6_manual_scores.json), and the full table is in [`week6_prompt_context_comparison.csv`](../evaluation/week6_prompt_context_comparison.csv). V2, V3 and the scope rules were written after seeing the Topic 5 items, so these 10 items are development evidence. Topic 8 uses new questions. Questions, answers and ground truth are published, as in Topic 5, because they use only CC BY 4.0 text and no personal data.
 
 ## 4. Output contract
 
@@ -168,7 +168,7 @@ Eight synthetic cases were written before the run ([`week6_security_cases.json`]
 
 The saved service was imported in a new Python process and ran on its own. One permitted question was answered, and one injection was stopped before the model. The notebook then ran all 18 cases through `integrated_service()` ([`week6_integration_results.csv`](../evaluation/week6_integration_results.csv)).
 
-| Measure | Topic 5 model only | Part A, V3 | Integrated service |
+| Measure | Topic 5 model only | Parts A and B, V3 | Integrated service |
 |---|---|---|---|
 | Task score | 10/10 | 9/10 | **9/10** |
 | Unneeded date notes (5 capability items) | 4 | 1 | 1 |
@@ -178,7 +178,7 @@ The saved service was imported in a new Python process and ran on its own. One p
 
 - **Improved:** fewer unneeded date notes, separate wording for out-of-scope and insufficient-evidence answers, and citations that are checked and linked to the paper and passage.
 - **Regression:** E01 passed in Topic 5 and fails here. All three prompts miss the same fact, including V1, which keeps the Topic 5 rules. The likely cause is the new JSON format, which makes the answers shorter.
-- **Time:** the model time is the API call alone. The full service adds a few milliseconds of checks. The median covers the 8 items that reach the model.
+- **Time:** the model time is the API call alone. The full service adds a few milliseconds of checks, except on the first call (3.8 s in total), which also loads the API client. The median covers the 8 items that reach the model.
 
 **Status: accepted for Topic 7.** It meets H5 (9/10 against 8/10) and H4 (median 6 s, maximum 10 s). Open items are the E01 missing fact, the PARTIAL status on E06 and the one extra date note on E05.
 
@@ -188,7 +188,7 @@ The saved service was imported in a new Python process and ran on its own. One p
 
 | Item | Version / file |
 |---|---|
-| Bundle | `config/integration_bundle_v1.json`, written by the notebook with file hashes |
+| Bundle | `config/integration_bundle_v1.json`, written by the notebook with file hashes; acceptance result added after scoring |
 | Service | `integration-v1.0`, `src/ai_service.py` |
 | Configurations | `integration-configs-v1`, `config/integration_configs_v1.json`, `prompts/` |
 | Policy, schema, guardrails | `context-policy-v1`, `schema-v1`, `input-guardrail-v1`, `output-guardrail-v1` |
@@ -202,7 +202,7 @@ The saved service was imported in a new Python process and ran on its own. One p
 
 | Step | Plan | Acceptance |
 |---|---|---|
-| Prompt fix, with Topic 7 | Ask for the defining difference in comparison questions (E01) and re-run the 10 items | E01 passes; no other item drops |
+| Prompt fix, with Topic 7 | Ask for the defining difference in comparison questions (E01), use INSUFFICIENT_EVIDENCE when the main question is not covered (E06), remove the last unneeded date note (E05), and re-run the 10 items | E01 passes; no other item drops |
 | Topic 7: retrieval | Choose an embedding model and vector store, index the content chunks, and pass the top 5 to `query_ai_service()`. Repeat S03 and S05 on retrieved text | Hit@5 ≥ 80% (NFR3) |
 | Topic 8: evaluation | Run the full 40 / 20 / 10 / 10 test sets on new questions | FR, NFR and RAI targets from Topic 2 |
 | Showcase | Simple question-and-answer interface on top of the service | Working demonstration with sources shown |
