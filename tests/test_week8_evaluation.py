@@ -78,3 +78,15 @@ def test_failed_call_stays_in_the_record(small_run, monkeypatch):
 
     output = w8.run_new_cases(cases[:1], invoke=fails_once, pause=0)[0]
     assert output["first_run_status"] == "ERROR" and output["response"]["execution_status"] == "OK"
+
+
+def test_outage_is_not_saved_as_an_answer(small_run, monkeypatch):
+    cases, _, fake_model = small_run
+    monkeypatch.setattr(w8.time, "sleep", lambda seconds: None)
+
+    def down(system, user, cfg):
+        raise RuntimeError("quota")
+
+    with pytest.raises(RuntimeError, match="run this cell again"):
+        w8.run_new_cases(cases[:1], invoke=down, pause=0)
+    assert len(w8.run_new_cases(cases[:1], invoke=fake_model, pause=0)) == 1

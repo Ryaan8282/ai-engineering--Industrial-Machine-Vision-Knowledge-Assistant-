@@ -62,7 +62,7 @@ def main():
     called = [r for r in main_set if r["model_called"] == "True"]
     cost = sum(int(r["input_tokens"] or 0) * PRICE_IN + int(r["output_tokens"] or 0) * PRICE_OUT for r in called) / 1e6
     print(f"\nCOST ${cost:.4f} for {len(called)} answers at paid rates")
-    print("ANSWERS NEEDING A RETRY", sum(int(r["attempts"] or 0) > 1 for r in called), "of", len(called))
+    print("ANSWERS NEEDING A RETRY", sum(int(r["attempts"] or 0) > 1 or r["first_run_status"] != "OK" for r in called), "of", len(called))
 
     human = EVAL / "week8_owner_scores.csv"
     if human.exists():

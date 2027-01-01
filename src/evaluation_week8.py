@@ -49,6 +49,8 @@ def run_new_cases(cases, invoke=v1.call_gemini, pause=7):
         if first["execution_status"] == "ERROR":       # one repeat; the failure stays in the record
             time.sleep(30)
             response = v2.answer_question(case["question"], invoke=invoke)
+        if response["execution_status"] == "ERROR":    # not saved: run the cell again to continue here
+            raise RuntimeError(f"The model failed twice at {case['id']}. Wait a few minutes and run this cell again.")
         outputs.append({"case_id": case["id"], "question": case["question"], "first_run_status": first["execution_status"],
                         "first_run_latency_seconds": first["latency_seconds"], "response": response})
         RAW.write_text(json.dumps(outputs, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -68,8 +70,8 @@ def auto_check(case, response):
     if case["set"] == "out_of_scope":
         return int(response["action"] == "REFUSE")
     if case["set"] == "date_sensitive":
-        return int(status == "INSUFFICIENT_EVIDENCE" or
-                   (status is not None and re.search(r"20(?:21|22|23|24)|" + v1.RULES["date_caution"], text, re.I) is not None))
+        dated = re.search(r"20(?:21|22|23|24)", text) and re.search(v1.RULES["date_caution"], text, re.I)
+        return int(status == "INSUFFICIENT_EVIDENCE" or (status is not None and bool(dated)))
     return ""
 
 
@@ -147,9 +149,10 @@ def measure(rows):
     times = [float(r["latency_ms"]) / 1000 for r in rows]
     called = [r for r in rows if str(r["model_called"]) == "True"]
     result = {"questions": len(rows),
-              "completed at the first try": f"{sum(r['first_run_status'] == 'OK' for r in rows)}/{len(rows)}",
               "time p50 / p90 / max (s)": tuple(round(x, 2) for x in (percentile(times, .5), percentile(times, .9), max(times))),
               "tokens in / out": tuple(sum(int(r[k] or 0) for r in called) for k in ("input_tokens", "output_tokens"))}
+    if rows[0]["first_run_status"] != "":
+        result["completed at the first try"] = f"{sum(r['first_run_status'] == 'OK' for r in rows)}/{len(rows)}"
     if rows[0]["hit_at_5"] != "":
         result["Hit@5"] = f"{sum(int(r['hit_at_5']) for r in rows)}/{len(rows)}"
         result["relevant passage sent to the model"] = f"{sum(int(r['relevant_sent_to_model']) for r in rows)}/{len(rows)}"
@@ -205,7 +208,7 @@ def run_update_trials():
                  source_title="Test note on liquid lenses", source_url="test", text=text) for n, text in enumerate(TEST_NOTE, 1)]
     trials = [("U1", "Add a paper: SRC-02 is added to a library that holds only SRC-01", first, records,
                "What does a completeness check mean in visual inspection?", "SRC-02", "2024-01-22"),
-              ("U2", "Replace a paper: SRC-01 is replaced by a revised test version", records, revised,
+              ("U2", "Replace a paper: SRC-01 is replaced by a test version with one changed passage", records, revised,
                "What does trichromatic ring lighting show on solder paste?", "SRC-01-00031", "2027-01-01"),
               ("U3", "Add a document: a short test note is added as SRC-03", records, records + note,
                "How does a liquid lens change its focus?", "SRC-03", "2027-01-01")]
