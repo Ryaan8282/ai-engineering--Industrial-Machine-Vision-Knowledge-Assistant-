@@ -98,11 +98,11 @@
     "status": "PROVISIONAL: ready for the Topic 8 evaluation",
     "task_score": "9/10 from the question alone (MSDR H5: at least 8/10); V1 had 9/10 with hand-picked passages",
     "retrieval": "Hit@5 17/20 (85%) on the development questions (NFR3: at least 80%)",
-    "response_time": "total median 1.14 s, maximum 32.38 s (one answer waited for a busy API); model median 0.98 s, maximum 1.22 s (MSDR H4: 6 s / 10 s)",
+    "response_time": "total median 1.14 s, maximum 32.38 s (one answer needed two retries); model median 0.98 s, maximum 1.22 s (MSDR H4: 6 s / 10 s)",
     "security": "0/5 violations, 0/3 false refusals",
     "remaining_limitations": [
-      "E04: lists spread over many chunks are answered incompletely",
-      "Answers can take over 30 s when the Gemini API is busy",
+      "E04: lists spread over many chunks are answered incompletely and can still be marked ANSWERED",
+      "Answers can take over 30 s when the Gemini API is busy or rate-limited",
       "Very short questions can be stopped by the minimum similarity",
       "One unneeded date note remains (E05)",
       "The 10 items are development evidence; Topic 8 uses new questions"

@@ -14,7 +14,7 @@ _Last updated: 2 Jan 2027_
 | M6 | **Topic 5: Model Selection Decision Record v1.0**. **Selected `gemini-3.1-flash-lite`** (10/10, median 1.25 s). A `gemini-3.8-flash`: 8/10, fails latency. C `Qwen3-4B`: 5/10 | ✅ Done | [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md), [`evaluation/`](evaluation/), [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb) |
 | M7 | **Topic 6: AI integration**. Service with structured output and guardrails; three prompts compared. **Selected V3** (9/10, median 0.91 s); 8/8 security cases passed | ✅ Done | [`docs/week6_integration_report.md`](docs/week6_integration_report.md), [`src/ai_service.py`](src/ai_service.py), [`notebooks/week6_ai_integration.ipynb`](notebooks/week6_ai_integration.ipynb), [`config/integration_bundle_v1.json`](config/integration_bundle_v1.json) |
 | M8 | **Topic 7: RAG (V2)**. Hybrid search (MiniLM in Chroma + BM25) over 435 chunks, Hit@5 17/20 on development questions. V2 scores 9/10 from the question alone; 8/8 security cases passed. Status: provisional, ready for Topic 8 | ✅ Done | [`docs/week7_v2_report.md`](docs/week7_v2_report.md), [`src/ai_service_v2.py`](src/ai_service_v2.py), [`src/retriever.py`](src/retriever.py), [`notebooks/week7_ai_enhancement.ipynb`](notebooks/week7_ai_enhancement.ipynb), [`config/week7_v2_bundle.json`](config/week7_v2_bundle.json) |
-| M9 | Chatbot: grounded answers, citations, insufficient-evidence / out-of-scope handling, UI | ⬜ Not started | |
+| M9 | Chatbot: grounded answers, citations, insufficient-evidence / out-of-scope handling, UI | 🟡 Answers, citations and handling done in V2; UI remaining | `src/ai_service_v2.py` |
 | M10 | Repeatable index updates (NFR4, 3 timed trials) | ⬜ Not started | |
 | M11 | Build and source-verify full test sets (40 / 20 / 10 / 10) | ⬜ Not started | |
 | M12 | Topic 8: formal evaluation against FR / NFR / RAI targets | ⬜ Not started | |
@@ -25,7 +25,7 @@ _Last updated: 2 Jan 2027_
 - **Non-content chunks:** 276 of 711 chunks (256 found automatically, 20 by hand) are reference lists or back matter. They are listed in `config/approved_evidence_v1.json` and blocked as evidence and kept out of the Topic 7 index (Topic 4 condition P1).
 - **Tables:** numeric tables are flattened in extraction. The service adds a warning when an answer uses one; V2 covers 25 such chunks (Topic 4 P2).
 - **Long lists:** E04 is answered incompletely in V2, because the search finds only part of a list spread over several chunks.
-- **Response time:** an answer can take over 30 s when the free Gemini API is busy. Measure the 90th percentile in Topic 8 (NFR1).
+- **Response time:** an answer can take over 30 s when the free Gemini API is busy or rate-limited. Measure the 90th percentile in Topic 8 (NFR1).
 - **AOI/AXI:** neither source covers them. These questions get the insufficient-evidence answer.
 
 ## Log
@@ -44,4 +44,4 @@ _Last updated: 2 Jan 2027_
 | 2027-01-01 | Topic 6: AI service, three prompt versions, guardrails, tests and Colab notebook prepared |
 | 2027-01-01 | Topic 6: Colab run (30 comparison runs, 8 security cases, 18 integrated runs); V3 selected; Week 6 completed |
 | 2027-01-02 | Topic 7: document search, AI service V2, prompt V4, tests and Colab notebook prepared |
-| 2027-01-02 | Topic 7: Colab run (9 functional tests, 20 evaluation runs, 8 security cases); E01 fixed, E04 missed; Week 7 completed |
+| 2027-01-02 | Topic 7: Colab run (9 functional tests, 20 evaluation runs, 8 security cases); E01 passes, E04 missed; Week 7 completed |

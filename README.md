@@ -101,7 +101,7 @@ The service uses `gemini-3.1-flash-lite` with prompt V3 (`v3_decomposed`). It sc
 - [Functional tests](evaluation/week7_enhancement_checks.csv), [search comparison](evaluation/week7_retrieval_comparison.csv) and [V1–V2 results](evaluation/week7_v2_results.csv)
 - [V2 version record](config/week7_v2_bundle.json)
 
-V2 adds retrieval (RAG). It takes only a question, searches the 435 approved chunks with a hybrid of embedding search (MiniLM in Chroma) and keyword search (BM25), and answers with the Week 6 service and its checks. The right passage is in the top 5 for 17 of 20 development questions (85%). V2 scored 9/10 on the Week 5 evaluation items from the question alone and passed all eight security cases. E01 is fixed; E04 is now missed, because the search finds only part of a long list. Next step (Topic 8): formal evaluation on new questions.
+V2 adds retrieval (RAG). It takes only a question, searches the 435 approved chunks with a hybrid of embedding search (MiniLM in Chroma) and keyword search (BM25), and answers with the Week 6 service and its checks. The right passage is in the top 5 for 17 of 20 development questions (85%). V2 scored 9/10 on the Week 5 evaluation items from the question alone and passed all eight security cases. E01 now passes; E04 is now missed, because the search finds only part of a long list. Next step (Topic 8): formal evaluation on new questions.
 
 To run it, open the notebook in Google Colab, add the `GEMINI_API_KEY` secret and choose **Runtime > Run all**.
 

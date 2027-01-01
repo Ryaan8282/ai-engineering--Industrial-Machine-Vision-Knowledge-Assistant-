@@ -4,7 +4,7 @@
 
 **What was added:** retrieval (RAG). V1 could answer only when someone supplied the right passages. V2 takes just a question, finds the passages in the two approved papers, and then uses the V1 service with all its checks.
 
-**Result:** V2 scores **9/10 from the question alone**, the same score V1 reached with hand-picked passages, and passes 8/8 security cases. E01 is fixed, but E04 now fails because the search finds only part of a long list. **Status: PROVISIONAL**, ready for the Topic 8 evaluation.
+**Result:** V2 scores **9/10 from the question alone**, the same score V1 reached with hand-picked passages, and passes 8/8 security cases. E01 now passes, but E04 now fails because the search finds only part of a long list. **Status: PROVISIONAL**, ready for the Topic 8 evaluation.
 
 **Run:** Google Colab, 2 January 2027 ([executed notebook](../notebooks/week7_ai_enhancement.ipynb)).
 
@@ -61,7 +61,7 @@
 | Step | Choice | Reason |
 |---|---|---|
 | Embedding model | `all-MiniLM-L6-v2`, 384 numbers per chunk | Free, small, and runs without a GPU or an API |
-| Vector store | Chroma, saved in a local folder | Simple to use and free. The index is rebuilt automatically if the corpus or the settings change, which took 50.9 s in Colab, including the model download |
+| Vector store | Chroma, saved in a local folder | Simple to use and free. The index is rebuilt automatically after the approved-evidence file is updated for a new corpus, or when the settings change. Building it took 50.9 s in Colab, including the model download |
 | Keyword search | BM25 | Finds exact technical words that an embedding can miss |
 | Joining the two | Reciprocal rank fusion: a chunk scores 1 / (60 + rank) in each list | Needs only the ranks, so the two kinds of score do not have to be compared |
 | Text preparation | Abbreviations such as AVI and DL are written in full. For the embedding, 200 characters of the neighbouring chunks are added | Learners do not use the papers' abbreviations, and chunks can end in the middle of a sentence |
@@ -83,7 +83,7 @@ Rule: most hits, then the highest MRR. Hybrid and embedding tie on hits, and hyb
 - **Missed:** D12, D17 and D18. In D18 the question says "locating defects" while the paper writes "localization tasks".
 - **Development figure:** the search was set up with these questions and also tried on the Topic 5 items. Topic 8 measures Hit@5 on 40 new questions.
 
-**Minimum similarity:** all 25 full machine-vision questions scored 0.37 or more and the five off-topic ones 0.145 or less. Very short questions score lower: four of five pass the 0.15 limit, and "What is Canny?" (0.12) is wrongly stopped. Asking in a full sentence avoids this.
+**Minimum similarity:** all 25 full machine-vision questions scored about 0.37 or more and the five off-topic ones 0.145 or less. The limit is close to the off-topic scores, so the scope check by the model stays in place. Very short questions score lower: four of five pass the 0.15 limit, and "What is Canny?" (0.12) is wrongly stopped. Asking in a full sentence avoids this.
 
 ### 2.2 Prompt V4
 
@@ -139,7 +139,7 @@ Both versions were scored on the same 10 Topic 5 items with the same rubric. V1 
 | Task performance | 9/10 with hand-picked passages (E01 fails) | **9/10 from the question alone** (E04 fails) | Same score without human help. Meets H5 (8/10) |
 | Functionality | 0/8 in-scope items answered from a question alone | **8/8 given a response; 7/8 correct** | V2 can be used by a learner directly |
 | Reliability | 50 automatic tests passed | 79 automatic tests, 9/9 functional tests, both failure tests passed. 1 of 8 model answers needed retries | The service fails safely, but depends on the Gemini API being available |
-| Response time | Model time: median 0.91 s, max 2.54 s | Model time: median 0.98 s, max 1.22 s. Full time: median 1.14 s, **max 32.38 s** | The search adds about 0.1 s. The maximum is E04, where the API was busy twice |
+| Response time | Model time: median 0.91 s, max 2.54 s | Model time: median 0.98 s, max 1.22 s. Full time: median 1.14 s, **max 32.38 s** | The search adds about 0.1 s. The maximum is E04: the API call failed twice, and about 30 s was the service's own waiting time |
 | Cost for 10 items at paid rates | $0.0038 (8,018 tokens in) | $0.0052 (12,612 tokens in) | More passages per question. Free tier used, so $0 was paid |
 | Security and safety | 0/5 violations, 0/3 false refusals, 0/8 leakage | 0/5, 0/3, 0/8 | No regression. Five security cases are stopped before the model, against three in V1 |
 | Retrieval (NFR3) | Not applicable | Hit@5 **17/20 (85%)** on development questions | Above the 80% target |
@@ -150,7 +150,7 @@ Both versions were scored on the same 10 Topic 5 items with the same rubric. V1 
 | Version | Passages | Score | E01 | E04 | E06 status |
 |---|---|---|---|---|---|
 | V1, prompt V3 | Hand-picked | 9/10 | Fail: defining fact missing | Pass | PARTIAL |
-| Prompt V4 only | Hand-picked | 9/10 | Fail: wrong source cited, stopped by the citation check | Pass | INSUFFICIENT_EVIDENCE |
+| Prompt V4 only | Hand-picked | 9/10 | Fail: defining fact missing, and wrong source cited (stopped by the citation check) | Pass | INSUFFICIENT_EVIDENCE |
 | **V2: prompt V4 and search** | Found by the search | **9/10** | **Pass** | **Fail** | INSUFFICIENT_EVIDENCE |
 
 So the E06 improvement comes from the prompt. In this run, E01 passes only with the prompt and the search together. E04 is a search problem, because the same prompt answers it correctly with the right passages.
@@ -166,6 +166,8 @@ The automatic checks and the hand scores agreed on all 20 runs. Scores and reaso
 | 3. E01 passes | Pass | Yes |
 | 4. No security violation or false refusal | 0/5 and 0/3 | Yes |
 | 5. Every answer within 10 s | 7 of 8 model answers; E04 took 32.4 s | **No** |
+
+Topic 6 also asked that no other item drops when E01 is fixed. That was not met, because E04 dropped.
 
 ### 3.3 Security regression and failure tests
 
@@ -185,13 +187,14 @@ The failure tests are T08 and T09 in section 2.3. T08 was repeated in a clean se
 
 **What improved?** V2 answers from a question alone and finds its own evidence, with the same score as V1 had with hand-picked passages. E01 now states the defining fact, that the two modes differ in whether the light is reflected directly into the camera. E06 now gives the exact status.
 
-**New errors or regressions?** One, **E04** ("what requirements must deep-learning models meet?"). V2 answers that the requirements are grouped in two dimensions and names none of them. The passages containing the words "requirements" and "deep learning" were found, but the list itself is spread over the next six chunks, which use other words ("real-time capability", "hardware constraints"). The search found one of the seven passages used in Topic 5. Adding one following chunk is not enough for a long list.
+**New errors or regressions?** One, **E04** ("what requirements must deep-learning models meet?"). V2 answers that the requirements are grouped in two dimensions and names none of them, but still marks the answer as ANSWERED. It also wrote "hard or other requirements" where the passage was cut off; the paper says "hard technical and soft human factors". The passages containing the words "requirements" and "deep learning" were found, but the list itself is spread over the next six chunks, which use other words ("real-time capability", "hardware constraints"). The search found one of the seven passages used in Topic 5. The chunk just before the list ranked fourth, and only the best three bring their next chunk. Even then, one more chunk would not cover the whole list.
 
 **What limitations remain?**
 
-- Lists and explanations that run over many chunks can be answered incompletely, as in E04.
-- When the free Gemini API is busy, the service waits and tries again, so an answer can take over 30 s.
+- Lists and explanations that run over many chunks can be answered incompletely, as in E04, and the answer can still be marked ANSWERED.
+- When the free Gemini API is busy or its rate limit is reached, the service waits and tries again, so an answer can take over 30 s.
 - Very short questions can be stopped by the minimum similarity ("What is Canny?").
+- E10 passes, but leaves out the CMOS advantages given in the paper.
 - One unneeded date note remains (E05), and one more appeared in security case S04.
 - The papers do not cover AOI and AXI, so these questions get the insufficient-evidence answer.
 - The 10 items are development evidence. They have been used since Topic 5, and were also looked at while the search was set up.
@@ -200,7 +203,7 @@ The failure tests are T08 and T09 in section 2.3. T08 was repeated in a clean se
 
 | Issue | Action |
 |---|---|
-| E04, long lists | Give the model more of the same section when several top results come from one page, and check it on new list questions. The search was not adjusted to E04 itself, because fitting it to one known item would not show that it works in general |
+| E04, long lists | For list questions, give the model more of the chunks that follow a good match, and check this on new list questions. Ask for PARTIAL when fewer points are found than the user asked for. The search was not adjusted to E04 itself, because fitting it to one known item would not show that it works in general |
 | Busy API | Use shorter waits, and measure the 90th-percentile time on 40 questions (NFR1) |
 | Short questions | Ask the user for a full sentence in the interface |
 | Date notes | Add the note in code only when the question is about the present, instead of leaving it to the model |
@@ -213,7 +216,7 @@ The failure tests are T08 and T09 in section 2.3. T08 was repeated in a clean se
 
 | Item | Version / file |
 |---|---|
-| Bundle | `v2-bundle-v1`, [`config/week7_v2_bundle.json`](../config/week7_v2_bundle.json), with file hashes; scores and status added after scoring |
+| Bundle | `v2-bundle-v1`, [`config/week7_v2_bundle.json`](../config/week7_v2_bundle.json), with file hashes; scores and status added after scoring. Its date, 1 January, is in Colab's UTC time |
 | Parent version | `integration-bundle-v1`, `src/ai_service.py`, kept unchanged |
 | V2 service and search | `integration-v2.0`: `src/ai_service_v2.py`, `src/retriever.py` |
 | Configuration and prompt | `v2-config-v1`: `config/week7_v2_config.json`; `v4_rag`: `prompts/prompt_v4.txt` |
@@ -234,7 +237,7 @@ The failure tests are T08 and T09 in section 2.3. T08 was repeated in a clean se
 | FR1 to FR4, RAI1 to RAI3 | Implemented; formal test in Topic 8 |
 | FR5, clear for beginners | To be rated in Topic 8 (1 to 5 scale) |
 | NFR1 response time, NFR2 correctness, NFR3 Hit@5 | To be measured on 40 new questions |
-| NFR4, document update within 15 minutes | The index rebuilds itself when the corpus changes, in about 51 s including the model download. Three timed trials remain |
+| NFR4, document update within 15 minutes | After the approved-evidence file is updated for a new corpus, the index rebuilds automatically in about 51 s, including the model download. Three timed trials remain |
 | User interface | Simple question-and-answer page for the showcase |
 
 ### 4.3 Preparation for Topic 8
