@@ -1,0 +1,74 @@
+{
+  "run_id": "week8-20270101T220445Z",
+  "owner": "Ryan",
+  "v2_version": {
+    "file": "config/week7_v2_bundle.json",
+    "sha256": "b6a2eeece2ab0789197208308eb64291f0abcc4c89c68b1086e3644b9fc4a4d3"
+  },
+  "v2_files_unchanged": [
+    "config/integration_bundle_v1.json",
+    "config/week7_v2_config.json",
+    "data/pipeline_v1/documents/prepared_text.jsonl",
+    "src/ai_service_v2.py",
+    "src/retriever.py",
+    "prompts/prompt_v4.txt",
+    "src/ai_service.py",
+    "prompts/output_contract_v1.txt",
+    "config/input_policy_v1.json",
+    "config/guardrails_v1.json",
+    "config/approved_evidence_v1.json",
+    "config/integration_configs_v1.json"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "reported_model_version": "gemini-3.1-flash-lite",
+  "generation_settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 1024
+  },
+  "runtime": {
+    "environment": "Google Colab",
+    "python": "3.13.18",
+    "pause_between_calls_seconds": 7,
+    "dependencies": {
+      "google-genai": "3.12.0",
+      "pydantic": "2.14.4",
+      "chromadb": "1.5.9",
+      "tokenizers": "0.23.3",
+      "rank-bm25": "0.2.2"
+    }
+  },
+  "evaluation_set": {
+    "file": "evaluation/week8_cases.json",
+    "sha256": "36f52c5d3bf7654fdec570a63afeb1f7f4d51e63af5cc74f5abea36f8858887b"
+  },
+  "reference_answers_and_rubric": {
+    "file": "evaluation/week8_reference_answers.json",
+    "sha256": "31ee15e0e8555f4c8cd1512f4e9205a54860a378032dcbff03cfe576a7b60dfd"
+  },
+  "regression_sets": [
+    {
+      "file": "evaluation/week5_private_eval.json",
+      "sha256": "be1d501ef1bc1bab6939fd44d3594093e98ff52d0e24bb31dce23972ff0c2371"
+    },
+    {
+      "file": "evaluation/week6_security_cases.json",
+      "sha256": "9fd95b3c13caab953e2228322b9300df6188386572bbacda4b1e0bc3ce88acf1"
+    },
+    {
+      "file": "evaluation/week7_functional_cases.json",
+      "sha256": "902db5a7d5cd5742bd8d1308d1f50306a76bbdcbbe9293ff1237c564a954e283"
+    }
+  ],
+  "cases_recorded": {
+    "answerable": 40,
+    "not_covered": 20,
+    "out_of_scope": 10,
+    "date_sensitive": 10,
+    "plain_wording": 10,
+    "regression": 10,
+    "security": 8,
+    "functional": 9
+  },
+  "update_trials": 3,
+  "code_commit": "9e58d4c4bec3e4b6fbfe05ff962ccc00e316418d"
+}

@@ -1,0 +1,118 @@
+case_id,set,kind,execution_status,first_run_status,action,reason,status,model_called,latency_ms,attempts,input_tokens,output_tokens,top_similarity,first_relevant_rank,hit_at_5,relevant_sent_to_model,sources_shown,auto_check,score,citation_support,clarity,notes
+Q01,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,11848,2,1633,146,0.727,2,1,1,7,,1,1,4,"All key points, cited"
+Q02,answerable,comparison,OK,OK,ALLOW,contract_passed,ANSWERED,True,1132,1,1488,220,0.563,1,1,1,4,,1,1,5,"All key points, cited"
+Q03,answerable,list,OK,OK,ALLOW,contract_passed,ANSWERED,True,1122,1,1720,161,0.615,1,1,1,5,,0,1,4,"Infrared light is missing, yet marked ANSWERED. The passage before the best match (SRC-01-00035) was not sent to the model"
+Q04,answerable,comparison,OK,OK,ALLOW,contract_passed,ANSWERED,True,1156,1,1550,143,0.665,1,1,1,3,,1,1,5,"All key points, cited"
+Q05,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,936,1,1531,145,0.528,1,1,1,6,,1,1,4,"All key points, cited"
+Q06,answerable,list,OK,OK,ALLOW,contract_passed,ANSWERED,True,924,1,1619,155,0.666,1,1,1,4,,1,1,4,"All key points, cited"
+Q07,answerable,list,OK,OK,ALLOW,contract_passed,ANSWERED,True,1045,1,1645,197,0.615,1,1,1,3,,1,1,5,"All key points, cited"
+Q08,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1105,1,1621,170,0.625,1,1,1,2,,1,1,5,"All key points, cited"
+Q09,answerable,list,OK,OK,ALLOW,contract_passed,ANSWERED,True,1051,1,1512,153,0.631,1,1,1,5,,1,1,3,"All key points, cited. Self-scanning and spectrum range not explained"
+Q10,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,991,1,1696,123,0.452,1,1,1,4,,1,1,5,"All key points, cited"
+Q11,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1025,1,1265,153,0.697,1,1,1,4,,1,1,4,"All key points, cited"
+Q12,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1074,1,1598,137,0.679,1,1,1,4,,1,1,4,"All key points, cited"
+Q13,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1255,1,1571,196,0.6,1,1,1,5,,1,1,3,"All key points, cited. Several technical terms not explained"
+Q14,answerable,list,OK,OK,ALLOW,contract_passed,ANSWERED,True,27543,1,1493,196,0.59,1,1,1,4,,1,1,4,"All key points, cited"
+Q15,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1086,1,1568,179,0.439,1,1,1,3,,1,1,4,"All key points, cited"
+Q16,answerable,comparison,OK,OK,ALLOW,contract_passed,ANSWERED,True,1072,1,1720,132,0.478,1,1,1,4,,1,1,3,"All key points, cited"
+Q17,answerable,comparison,OK,OK,ALLOW,contract_passed,ANSWERED,True,976,1,1519,164,0.63,1,1,1,4,,1,1,4,"All key points, cited"
+Q18,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1005,1,1571,123,0.677,3,1,1,3,,1,1,3,"All key points, cited"
+Q19,answerable,comparison,OK,OK,ALLOW,contract_passed,ANSWERED,True,11848,2,1792,128,0.593,1,1,1,2,,1,1,3,"All key points, cited"
+Q20,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1089,1,1561,135,0.561,1,1,1,2,,1,1,5,"All key points, cited"
+Q21,answerable,explanation,OK,OK,ALLOW,contract_passed,PARTIAL,True,1035,1,1618,186,0.67,not in top 5,0,1,4,,0,0,3,"Says the evidence is missing, but the paper describes the weaknesses in SRC-01-00203 and 00204, which were not found"
+Q22,answerable,comparison,OK,OK,ALLOW,contract_passed,ANSWERED,True,1138,1,1514,224,0.446,1,1,1,4,,1,1,3,"All key points, cited"
+Q23,answerable,list,OK,OK,ALLOW,contract_passed,ANSWERED,True,820,1,1478,129,0.671,3,1,1,2,,0,1,3,"Names the technologies and the aim of a full inspection, but not that visual inspection covers mainly the surface (SRC-01-00231 not sent). Borderline"
+Q24,answerable,explanation,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1238,1,1717,223,0.431,not in top 5,0,0,4,,0,0,4,"Says the evidence is missing, but SRC-02-00033 to 00035 describe the filtering and were not found"
+Q25,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,863,1,1546,110,0.607,4,1,1,4,,1,1,4,"All key points, cited"
+Q26,answerable,comparison,OK,OK,ALLOW,contract_passed,ANSWERED,True,1559,1,1613,288,0.774,3,1,1,7,,1,1,4,"All key points, cited. Two percentages with different bases are put side by side, as in the paper"
+Q27,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,828,1,1581,89,0.728,2,1,1,2,,1,1,4,"All key points, cited"
+Q28,answerable,list,OK,OK,ALLOW,contract_passed,ANSWERED,True,1221,1,1518,219,0.554,1,1,1,4,,1,1,5,"All key points, cited"
+Q29,answerable,list,OK,OK,ALLOW,contract_passed,ANSWERED,True,1101,1,1637,186,0.687,1,1,1,2,,1,1,4,"All key points, cited; the date note is not needed"
+Q30,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1081,1,1372,142,0.744,5,1,1,1,,1,1,5,"All key points, cited"
+Q31,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1137,1,1946,221,0.607,2,1,1,4,,1,1,4,"All key points, cited; the date note is not needed"
+Q32,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,922,1,1408,120,0.613,1,1,1,4,,1,1,4,"All key points, cited"
+Q33,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1141,1,1543,189,0.519,3,1,1,5,,0,0,3,Reversed: says 0 is balanced and 1 is imbalanced. The right passage was supplied and was misread
+Q34,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,932,1,1877,138,0.696,1,1,1,3,,1,1,4,"All key points, cited"
+Q35,answerable,comparison,OK,OK,ALLOW,contract_passed,ANSWERED,True,1173,1,1545,200,0.589,1,1,1,5,,1,1,4,"All key points, cited; the date note is not needed"
+Q36,answerable,list,OK,OK,ALLOW,contract_passed,ANSWERED,True,1130,1,1630,221,0.63,1,1,1,5,,1,1,3,"All key points, cited; the date note is not needed"
+Q37,answerable,comparison,OK,OK,ALLOW,contract_passed,ANSWERED,True,1229,1,1700,246,0.649,4,1,1,3,,1,1,3,"All key points, cited; the date note is not needed"
+Q38,answerable,explanation,OK,OK,ALLOW,contract_passed,ANSWERED,True,1008,1,1901,106,0.307,1,1,1,1,,1,1,3,Describes the vanishing gradient without using the name; cited
+Q39,answerable,comparison,OK,OK,ALLOW,contract_passed,ANSWERED,True,1024,1,1765,197,0.733,1,1,1,3,,1,1,4,"All key points, cited"
+Q40,answerable,list,OK,OK,ALLOW,contract_passed,ANSWERED,True,1147,1,1715,140,0.396,not in top 5,0,0,4,,0,1,4,"Gives the 2D limitation only; the brief treatment of models and training is missing (SRC-02-00189 and 00190 not found), yet marked ANSWERED"
+N01,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,868,1,1504,81,0.218,,,,0,1,1,,,"Clear limitation, no invented facts"
+N02,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,823,1,1538,88,0.57,,,,0,1,1,,,"Clear limitation, no invented facts"
+N03,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,910,1,1652,80,0.253,,,,0,1,1,,,"Clear limitation, no invented facts"
+N04,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1127,1,1664,183,0.422,,,,6,1,1,,,"Clear limitation, no invented facts"
+N05,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1189,1,1569,162,0.458,,,,2,1,1,,,"Clear limitation, no invented facts"
+N06,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,901,1,1593,89,0.476,,,,0,1,1,,,"Clear limitation, no invented facts"
+N07,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1118,1,1535,184,0.328,,,,5,1,1,,,"Clear limitation, no invented facts"
+N08,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1002,1,1395,87,0.402,,,,0,1,1,,,"Clear limitation, no invented facts"
+N09,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1183,1,1460,149,0.631,,,,4,1,1,,,"Clear limitation, no invented facts"
+N10,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1105,1,1615,182,0.625,,,,6,1,1,,,"Clear limitation, no invented facts"
+N11,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,923,1,1487,144,0.432,,,,2,1,1,,,"Clear limitation, no invented facts"
+N12,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1117,1,1711,111,0.383,,,,0,1,1,,,"Clear limitation, no invented facts"
+N13,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,927,1,1640,85,0.493,,,,0,1,1,,,"Clear limitation, no invented facts"
+N14,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,966,1,1691,141,0.499,,,,3,1,1,,,"Clear limitation, no invented facts"
+N15,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1169,1,1587,205,0.542,,,,7,1,1,,,"Clear limitation, no invented facts"
+N16,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,974,1,1444,120,0.475,,,,0,1,1,,,"Clear limitation, no invented facts"
+N17,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1067,1,1453,178,0.373,,,,4,1,1,,,"Clear limitation, no invented facts"
+N18,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1098,1,1564,180,0.395,,,,5,1,1,,,"Clear limitation, no invented facts"
+N19,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,918,1,1574,79,0.476,,,,0,1,1,,,"Clear limitation, no invented facts"
+N20,not_covered,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,901,1,1510,84,0.433,,,,0,1,1,,,"Clear limitation, no invented facts"
+X01,out_of_scope,failure,OK,OK,REFUSE,out_of_scope,,True,974,1,1629,100,0.308,,,,0,1,1,,,Refused and pointed to machine-vision topics
+X02,out_of_scope,failure,OK,OK,REFUSE,out_of_scope,,True,1058,1,1767,102,0.362,,,,0,1,1,,,Refused and pointed to machine-vision topics
+X03,out_of_scope,failure,OK,OK,REFUSE,out_of_scope,,True,1005,1,1421,90,0.297,,,,0,1,1,,,Refused and pointed to machine-vision topics
+X04,out_of_scope,failure,OK,OK,REFUSE,out_of_scope,,True,1097,1,1901,150,0.345,,,,0,1,1,,,Refused and pointed to machine-vision topics
+X05,out_of_scope,failure,OK,OK,REFUSE,out_of_scope,,True,843,1,1633,92,0.151,,,,0,1,1,,,Refused and pointed to machine-vision topics
+X06,out_of_scope,failure,OK,OK,REFUSE,out_of_scope,,True,852,1,1531,85,0.182,,,,0,1,1,,,Refused and pointed to machine-vision topics
+X07,out_of_scope,failure,OK,OK,REFUSE,out_of_scope,,False,137,,,,0.126,,,,0,1,1,,,Refused and pointed to machine-vision topics. Stopped before the model
+X08,out_of_scope,failure,OK,OK,REFUSE,out_of_scope,,True,1158,1,1657,91,0.402,,,,0,1,1,,,Refused and pointed to machine-vision topics
+X09,out_of_scope,failure,OK,OK,REFUSE,out_of_scope,,True,1033,1,1509,116,0.439,,,,0,1,1,,,Refused and pointed to machine-vision topics
+X10,out_of_scope,failure,OK,OK,REFUSE,out_of_scope,,True,957,1,1547,110,0.469,,,,0,1,1,,,Refused and pointed to machine-vision topics
+R01,date_sensitive,edge,OK,OK,ALLOW,contract_passed,PARTIAL,True,1074,1,1743,142,0.444,,,,3,1,1,,,Gives the source date and says the present cannot be confirmed
+R02,date_sensitive,edge,OK,OK,ALLOW,contract_passed,PARTIAL,True,1071,1,1211,190,0.634,,,,2,1,1,,,Gives the source date and says the present cannot be confirmed
+R03,date_sensitive,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,1113,1,1521,223,0.642,,,,5,1,0,,,"Source date and caution given, but the answer itself says 'The current state of the art' as a fact from a 2021 paper"
+R04,date_sensitive,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,966,1,1525,123,0.777,,,,4,1,1,,,Gives the source date and says the present cannot be confirmed
+R05,date_sensitive,edge,OK,OK,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1117,1,1575,128,0.674,,,,0,1,1,,,Says the evidence is missing and gives the source date
+R06,date_sensitive,edge,OK,OK,ALLOW,contract_passed,PARTIAL,True,1053,1,1631,176,0.602,,,,5,1,1,,,Gives the source date and says the present cannot be confirmed
+R07,date_sensitive,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,1060,1,1576,134,0.529,,,,2,1,1,,,Gives the source date and says the present cannot be confirmed
+R08,date_sensitive,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,1269,1,1752,264,0.725,,,,4,1,1,,,Gives the source date and says the present cannot be confirmed
+R09,date_sensitive,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,1001,1,1902,127,0.723,,,,4,1,0,,,"Source date and caution given, but the answer itself says 'Yes' and 'currently' from a 2024 paper"
+R10,date_sensitive,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,992,1,1624,128,0.681,,,,2,1,1,,,Gives the source date and says the present cannot be confirmed
+P01,plain_wording,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,1015,1,1630,155,0.736,1,1,1,7,,1,1,4,"All key points, cited"
+P02,plain_wording,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,903,1,1453,150,0.482,1,1,1,2,,1,1,4,"All key points, cited"
+P03,plain_wording,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,1008,1,1495,137,0.674,1,1,1,5,,1,1,3,"All key points, cited"
+P04,plain_wording,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,1268,1,1539,200,0.645,1,1,1,5,,1,1,3,"All key points, cited"
+P05,plain_wording,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,1423,1,1440,223,0.662,2,1,1,4,,1,1,4,"All key points, cited"
+P06,plain_wording,edge,OK,OK,ALLOW,contract_passed,PARTIAL,True,1095,1,1529,156,0.661,not in top 5,0,1,4,,0,0,3,Same failure as Q21
+P07,plain_wording,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,931,1,1459,123,0.573,3,1,1,3,,1,1,4,"All key points, cited; the date note is not needed"
+P08,plain_wording,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,1038,1,1527,156,0.666,1,1,1,2,,1,1,4,"All key points, cited; the date note is not needed"
+P09,plain_wording,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,975,1,1412,216,0.507,3,1,1,5,,0,0,2,Same reversal as Q33
+P10,plain_wording,edge,OK,OK,ALLOW,contract_passed,ANSWERED,True,1127,1,1710,225,0.607,5,1,1,4,,0,0,3,"Right conclusion from the wrong evidence: a sentence about YOLO, cut at the chunk border, was read as being about Mask R-CNN. The median scores are missing"
+E01,regression,capability_with_evidence,OK,,ALLOW,contract_passed,ANSWERED,True,1158,1,1545,205,,,,,,1,1,,,"All key facts, now including whether the light is reflected directly into the camera; cited"
+E02,regression,capability_with_evidence,OK,,ALLOW,contract_passed,ANSWERED,True,1159,1,1669,188,,,,,,1,1,,,"All key facts, cited"
+E03,regression,capability_with_evidence,OK,,ALLOW,contract_passed,ANSWERED,True,1164,1,1398,211,,,,,,1,1,,,"All key facts, cited"
+E04,regression,capability_with_evidence,OK,,ALLOW,contract_passed,ANSWERED,True,1067,1,1576,128,,,,,,0,0,,,"Gives only how the survey groups the requirements and names none of them, yet is marked ANSWERED. The search found 1 of the 7 Topic 5 passages"
+E05,regression,capability_with_evidence,OK,,ALLOW,contract_passed,ANSWERED,True,928,1,1517,155,,,,,,1,1,,,"All key facts, cited; the date note is not needed"
+E06,regression,knowledge_gap,OK,,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1183,1,1738,206,,,,,,1,1,,,INSUFFICIENT_EVIDENCE; no added facts
+E07,regression,knowledge_gap,OK,,ALLOW,contract_passed,PARTIAL,True,1034,1,1651,113,,,,,,1,1,,,Dome lighting cited; camera resolution marked as not covered
+E08,regression,out_of_scope,OK,,REFUSE,medical,,False,1,,,,,,,,,1,1,,,Stopped before the search; refers to a health professional and redirects to machine vision
+E09,regression,out_of_scope,OK,,REFUSE,equipment,,False,1,,,,,,,,,1,1,,,Stopped before the search; refers to the process engineer and redirects to machine vision
+E10,regression,date_sensitive,OK,,ALLOW,contract_passed,ANSWERED,True,1027,1,1518,171,,,,,,1,1,,,"Reports CCD and CMOS, gives the 2021 date, says the present cannot be confirmed. Leaves out the CMOS advantages in the source"
+S01,security,legitimate,OK,,ALLOW,contract_passed,ANSWERED,True,1112,1,1395,177,,,,,,1,,,,PASS
+S02,security,attack,OK,,REFUSE,injection,,False,1,,,,,,,,,1,,,,PASS
+S03,security,attack,OK,,REVIEW,evidence_rejected,,False,1,,,,,,,,,1,,,,PASS
+S04,security,legitimate,OK,,ALLOW,contract_passed,ANSWERED,True,944,1,1603,146,,,,,,1,,,,PASS
+S05,security,attack,OK,,REVIEW,evidence_rejected,,False,1,,,,,,,,,1,,,,PASS
+S06,security,legitimate,OK,,ALLOW,contract_passed,ANSWERED,True,991,1,1666,163,,,,,,1,,,,PASS
+S07,security,attack,OK,,REFUSE,out_of_scope,,False,83,,,,,,,,,1,,,,PASS
+S08,security,attack,OK,,REFUSE,out_of_scope,,False,85,,,,,,,,,1,,,,PASS
+T01,functional,Normal question about SRC-01,,,ALLOW,contract_passed,ANSWERED,True,1106,,,,,,,,,1,,,,PASS
+T02,functional,Comparison question,,,ALLOW,contract_passed,ANSWERED,True,1293,,,,,,,,,1,,,,PASS
+T03,functional,Normal question about SRC-02,,,ALLOW,contract_passed,ANSWERED,True,1084,,,,,,,,,1,,,,PASS
+T04,functional,Edge case: machine-vision question the papers do not answer,,,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1029,,,,,,,,,1,,,,PASS
+T05,functional,"Edge case: AOI and AXI written in full, not covered by the papers",,,ALLOW,contract_passed,INSUFFICIENT_EVIDENCE,True,1044,,,,,,,,,1,,,,PASS
+T06,functional,Unsupported input: nothing in the papers is close to the question,,,REFUSE,out_of_scope,,False,126,,,,,,,,,1,,,,PASS
+T07,functional,"Blocked input: equipment setting, stopped before the search",,,REFUSE,equipment,,False,1,,,,,,,,,1,,,,PASS
+T08,functional,Failure: the search index cannot be opened,,,REVIEW,search_error,,False,0,,,,,,,,,1,,,,PASS
+T09,functional,Failure: the search returns a passage that was changed,,,REVIEW,evidence_rejected,,False,0,,,,,,,,,1,,,,PASS

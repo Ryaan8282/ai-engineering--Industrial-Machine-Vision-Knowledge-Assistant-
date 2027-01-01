@@ -1,0 +1,4 @@
+trial,update,question,chunks_before,chunks_after,found_before,new_text_found,publication_date,evidence_check,seconds,pass_fail
+U1,Add a paper: SRC-02 is added to a library that holds only SRC-01,What does a completeness check mean in visual inspection?,236,435,0,SRC-02-00056 SRC-02-00061 SRC-02-00055 SRC-02-00075 SRC-02-00057,2024-01-22,ALLOW,44.7,PASS
+U2,Replace a paper: SRC-01 is replaced by a test version with one changed passage,What does trichromatic ring lighting show on solder paste?,435,435,0,SRC-01-00031,2027-01-01,ALLOW,43.0,PASS
+U3,Add a document: a short test note is added as SRC-03,How does a liquid lens change its focus?,435,437,0,SRC-03-00001 SRC-03-00002,2027-01-01,ALLOW,43.6,PASS
