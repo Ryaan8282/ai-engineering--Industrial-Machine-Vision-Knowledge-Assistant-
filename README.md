@@ -4,7 +4,7 @@
 
 ## Project Status
 
-**AI Engineering semester project — Week 7 AI enhancement stage.** This repository records the project from planning to data preparation, data quality review, model selection, a tested AI service and a working RAG prototype (V2). The formal evaluation and the user interface follow in later labs.
+**AI Engineering semester project — Week 8 system evaluation stage.** This repository records the project from planning to data preparation, data quality review, model selection, a tested AI service, a working RAG prototype (V2) and its formal evaluation. The improvements found in the evaluation and the user interface follow next.
 
 ## Problem Statement
 
@@ -105,6 +105,30 @@ V2 adds retrieval (RAG). It takes only a question, searches the 435 approved chu
 
 To run it, open the notebook in Google Colab, add the `GEMINI_API_KEY` secret and choose **Runtime > Run all**.
 
+## Week 8 Deliverables
+
+- [System Evaluation Report](docs/week8_system_evaluation_report.md)
+- [Evaluation notebook](notebooks/week8_system_evaluation.ipynb) and [evaluation code](src/evaluation_week8.py)
+- [New questions](evaluation/week8_cases.json) and [reference answers](evaluation/week8_reference_answers.json)
+- [Evaluation results](evaluation/week8_evaluation_results.csv), [scores](evaluation/week8_scores.json) and [document update trials](evaluation/week8_update_trials.csv)
+- [Evaluation run record](config/week8_evaluation_run.json)
+
+V2 was tested on 90 new questions without being changed. Status: **PROVISIONAL**.
+
+| Measure | Target | Result |
+| --- | --- | --- |
+| Correct answers | 80% | 34/40 (85%) |
+| Right passage in the top 5 (Hit@5) | 80% | 37/40 (92.5%) |
+| Citation present / supports the answer | 100% / 90% | 40/40 / 37/40 (92.5%) |
+| Missing evidence admitted | 90% | 20/20 |
+| Out-of-scope requests refused | 90% | 10/10 |
+| Response time, 90th percentile | 10 s | 1.29 s |
+| Document update, 3 trials | 15 min | 45 s or less |
+| Date caution | 100% | 8/10, not met |
+| Clear for beginners | 80% | 28/40 (70%), not met |
+
+The Week 5 items (9/10) and the eight security cases gave the same results as in Week 7. Next step: give the model more of the text around each passage, word older facts with their year, and explain technical terms.
+
 ## Weekly Progress
 
 | Week | Focus | Deliverables | Status |
@@ -116,6 +140,7 @@ To run it, open the notebook in Google Colab, add the `GEMINI_API_KEY` secret an
 | 5 | Model selection (build, buy, adopt or adapt) | Model selection decision record, private mini evaluation, results, notebook | Completed — `gemini-3.1-flash-lite` selected |
 | 6 | AI integration: prompts, structured output and guardrails | Integration report, AI service, prompt comparison, security tests, notebook | Completed — prompt V3 selected, 9/10 |
 | 7 | AI enhancement: document search (RAG) and V2 | V2 report, AI service V2, document search, functional tests, V1–V2 comparison, version record, notebook | Completed — V2 scores 9/10 from the question alone, Hit@5 85% |
+| 8 | System evaluation of V2 | System evaluation report, 90 new questions with reference answers, results, update trials, run record, notebook | Completed — 34/40 correct, V2 provisional |
 
 ## Repository Notes
 
