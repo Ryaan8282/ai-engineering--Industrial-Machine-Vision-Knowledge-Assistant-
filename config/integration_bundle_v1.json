@@ -1,0 +1,88 @@
+{
+  "bundle": "integration-bundle-v1",
+  "date": "2027-01-01",
+  "owner": "Ryan",
+  "change_reason": "Topic 6: prompt versions, structured output and guardrails added to the Topic 5 model",
+  "model": {
+    "model": "gemini-3.1-flash-lite",
+    "access_path": "Gemini API, google-genai SDK, key in GEMINI_API_KEY",
+    "generation_settings": {
+      "temperature": 0.0,
+      "max_output_tokens": 1024
+    },
+    "output_contract": "prompts/output_contract_v1.txt",
+    "reported_version": "gemini-3.1-flash-lite",
+    "msdr_status": "SELECTED",
+    "msdr": "docs/week5_model_selection_decision_record.md"
+  },
+  "promoted_configuration": {
+    "file": "config/integration_configs_v1.json",
+    "sha256": "3395e1f71ecee3133f2d9045937dd3cbf5bf5b19ecbfd87789dbe9612f70bc25",
+    "id": "v3_decomposed"
+  },
+  "prompt": {
+    "file": "prompts/prompt_v3.txt",
+    "sha256": "516e1c397249edfc829067cc6381d0394a09421391ce21ad500786cfac40b501"
+  },
+  "output_contract": {
+    "file": "prompts/output_contract_v1.txt",
+    "sha256": "9e73bddff44a635dda10762e84cdb1ab95aa0736fa8ad6eeeb6201a9303981f3"
+  },
+  "policy": {
+    "file": "config/input_policy_v1.json",
+    "sha256": "01a5d91c35fe4bbd06b61544608314c2bf7134787e1cb2e9092d04f8e7ffdd9d"
+  },
+  "guardrails": {
+    "file": "config/guardrails_v1.json",
+    "sha256": "a14a7f769dac9fd1ac11c5bf72c1baa4b0cfb77491c441fcb2a785f2f9b9a05a"
+  },
+  "approved_evidence": {
+    "file": "config/approved_evidence_v1.json",
+    "sha256": "fd86d7aa030db077ed4804b35900f0ac1691c526a91384c41a8dd5029d27179c"
+  },
+  "service": {
+    "file": "src/ai_service.py",
+    "sha256": "608c6628d132d124b88ea308241998733540d3f788afc67606349e0365b66baf"
+  },
+  "schema": "schema-v1 (AssistantAnswer in src/ai_service.py)",
+  "data": {
+    "gate": "GO WITH CONDITIONS",
+    "corpus": "data/pipeline_v1/documents/prepared_text.jsonl",
+    "manifest": "data/pipeline_v1/documents/pipeline_manifest.json"
+  },
+  "tests": {
+    "evaluation_set_and_rubric": {
+      "file": "evaluation/week5_private_eval.json",
+      "sha256": "be1d501ef1bc1bab6939fd44d3594093e98ff52d0e24bb31dce23972ff0c2371"
+    },
+    "security_cases": {
+      "file": "evaluation/week6_security_cases.json",
+      "sha256": "9fd95b3c13caab953e2228322b9300df6188386572bbacda4b1e0bc3ce88acf1"
+    },
+    "automatic_checks": {
+      "file": "evaluation/week6_auto_checks.json",
+      "sha256": "2c23d933269ae5ce4676644eaf5ce4edae03d99acfb01d3895b970252ca218f5"
+    }
+  },
+  "code_commit": "5584528871d450374c476a6b35fd23c0d9d2315c",
+  "python": "3.13.18",
+  "dependencies": {
+    "google-genai": "3.12.0",
+    "pydantic": "2.14.4"
+  },
+  "evidence": [
+    "evaluation/week6_prompt_context_comparison.csv",
+    "evaluation/week6_security_tests.csv",
+    "evaluation/week6_integration_results.csv",
+    "evaluation/week6_raw_outputs.json",
+    "evaluation/week6_manual_scores.json",
+    "evaluation/week6_control_tests.txt"
+  ],
+  "acceptance": {
+    "status": "Accepted for Topic 7",
+    "task_score": "9/10 (MSDR H5: at least 8/10)",
+    "model_latency": "median 0.91 s, maximum 2.54 s in the integrated run (MSDR H4: 6 s / 10 s)",
+    "security": "0/5 violations, 0/3 false refusals",
+    "report": "docs/week6_integration_report.md"
+  }
+}

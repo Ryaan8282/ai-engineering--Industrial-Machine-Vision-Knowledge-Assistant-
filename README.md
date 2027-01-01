@@ -4,7 +4,7 @@
 
 ## Project Status
 
-**AI Engineering semester project — Week 5 model selection stage.** This repository records the project from planning to data preparation, data quality review and model selection, and will be expanded in later labs. The full RAG application has **not yet been implemented or evaluated**.
+**AI Engineering semester project — Week 6 AI integration stage.** This repository records the project from planning to data preparation, data quality review, model selection and a tested AI service, and will be expanded in later labs. The full RAG application has **not yet been implemented or evaluated**.
 
 ## Problem Statement
 
@@ -79,7 +79,18 @@ Quality-gate decision: **GO WITH CONDITIONS** for `data/pipeline_v1/documents/pr
 - [Evaluation results](evaluation/week5_evaluation_results.csv)
 - [Model selection notebook](notebooks/week5_model_selection.ipynb)
 
-Selected model: **`gemini-3.1-flash-lite`** (Gemini API), 10/10 on the mini evaluation with a median latency of 1.25 s. `gemini-3.8-flash` and `Qwen3-4B-Instruct-2507` were also tested. Next step (Topic 6): refine the prompt so date notes are only added to questions about current technology, and give out-of-scope and insufficient-evidence answers different wording.
+Selected model: **`gemini-3.1-flash-lite`** (Gemini API), 10/10 on the mini evaluation with a median latency of 1.25 s. `gemini-3.8-flash` and `Qwen3-4B-Instruct-2507` were also tested.
+
+## Week 6 Deliverables
+
+- [Integration Report](docs/week6_integration_report.md)
+- [AI service](src/ai_service.py)
+- [Integration notebook](notebooks/week6_ai_integration.ipynb)
+- [Prompt versions](prompts/) and [configuration files](config/)
+- [Configuration comparison](evaluation/week6_prompt_context_comparison.csv), [security tests](evaluation/week6_security_tests.csv) and [integration results](evaluation/week6_integration_results.csv)
+- [Integration bundle](config/integration_bundle_v1.json)
+
+The service uses `gemini-3.1-flash-lite` with prompt V3 (`v3_decomposed`). It scored 9/10 on the Week 5 evaluation items and passed all eight security cases. The missed item is E01, where the answer leaves out the defining difference between bright field and dark field lighting. Next step (Topic 7): add retrieval over the approved chunks and improve the prompt for comparison questions.
 
 ## Weekly Progress
 
@@ -90,6 +101,7 @@ Selected model: **`gemini-3.1-flash-lite`** (Gemini API), 10/10 on the mini eval
 | 3 | Data ingestion, processing, validation, and lineage | [Pipeline notebook](notebooks/week3_pipeline.ipynb), [data inventory](docs/week3_data_inventory.md), [pipeline decisions](docs/week3_pipeline_decisions.md), [pipeline diagram](docs/week3_pipeline_diagram.png), [prepared data](data/pipeline_v1/documents/) | Completed |
 | 4 | Data quality and responsible data practices | Data quality & bias report, validation checks, supporting evidence | Completed — GO WITH CONDITIONS |
 | 5 | Model selection (build, buy, adopt or adapt) | Model selection decision record, private mini evaluation, results, notebook | Completed — `gemini-3.1-flash-lite` selected |
+| 6 | AI integration: prompts, structured output and guardrails | Integration report, AI service, prompt comparison, security tests, notebook | Completed — prompt V3 selected, 9/10 |
 
 ## Repository Notes
 

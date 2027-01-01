@@ -12,7 +12,7 @@ _Last updated: 1 Jan 2027_
 | M4 | Proposal report + presentation | ✅ Done | Submitted outside the repo |
 | M5 | **Topic 4: Data Quality & Bias Report**: audit of the 711-chunk output. Gate: **GO WITH CONDITIONS** | ✅ Done (conditions P1–P2 carried into Topics 6–7) | [`docs/week4_data_quality_report.md`](docs/week4_data_quality_report.md), [`scripts/week4_quality_checks.py`](scripts/week4_quality_checks.py), [`docs/week4_evidence/`](docs/week4_evidence/) |
 | M6 | **Topic 5: Model Selection Decision Record v1.0**. **Selected `gemini-3.1-flash-lite`** (10/10, median 1.25 s). A `gemini-3.8-flash`: 8/10, fails latency. C `Qwen3-4B`: 5/10 | ✅ Done | [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md), [`evaluation/`](evaluation/), [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb) |
-| M7 | Topic 6: prompt/context engineering, structured output, guardrails (reuses Topic 5 baseline) | 🔄 In progress: service, guardrails and notebook built; Colab run next | [`src/ai_service.py`](src/ai_service.py), [`notebooks/week6_ai_integration.ipynb`](notebooks/week6_ai_integration.ipynb), [`docs/week6_integration_report.md`](docs/week6_integration_report.md) |
+| M7 | **Topic 6: AI integration**. Service with structured output and guardrails; three prompts compared. **Selected V3** (9/10, median 0.91 s); 8/8 security cases passed | ✅ Done | [`docs/week6_integration_report.md`](docs/week6_integration_report.md), [`src/ai_service.py`](src/ai_service.py), [`notebooks/week6_ai_integration.ipynb`](notebooks/week6_ai_integration.ipynb), [`config/integration_bundle_v1.json`](config/integration_bundle_v1.json) |
 | M8 | Topic 7: RAG — choose embedding model + vector store, embed/index chunks, inspect top-5 (Hit@5) | ⬜ Not started | |
 | M9 | Chatbot: grounded answers, citations, insufficient-evidence / out-of-scope handling, UI | ⬜ Not started | |
 | M10 | Repeatable index updates (NFR4, 3 timed trials) | ⬜ Not started | |
@@ -23,7 +23,8 @@ _Last updated: 1 Jan 2027_
 ## Open issues
 - **Chunk count:** settled at **711** (SRC-01 380, SRC-02 331) by rerunning the pipeline. The Week 3 write-up and proposal quote 663 from an earlier run.
 - **Non-content chunks:** 256 of 711 chunks (36%) are reference lists or back matter. Tag and exclude them before indexing (Topic 4 condition P1).
-- **Tables:** numeric tables are flattened in extraction. Handle in the Topic 6 prompt (Topic 4 P2).
+- **Tables:** numeric tables are flattened in extraction. The Topic 6 service adds a warning when an answer uses one (Topic 4 P2).
+- **Comparison answers:** E01 leaves out the defining difference between bright field and dark field lighting. Improve the prompt in Topic 7 and re-run the 10 items.
 - **AOI/AXI:** neither source covers them. Route these questions to the insufficient-evidence answer.
 
 ## Log
@@ -40,3 +41,4 @@ _Last updated: 1 Jan 2027_
 | 2026-12-13 | Processed data committed; README kept in the original layout with Weeks 1–5 marked completed |
 | 2026-12-14 | Week 4 report updated with the PDF checks; Weeks 1–5 complete on `main` |
 | 2027-01-01 | Topic 6: AI service, three prompt versions, guardrails, tests and Colab notebook prepared |
+| 2027-01-01 | Topic 6: Colab run (30 comparison runs, 8 security cases, 18 integrated runs); V3 selected; Week 6 completed |
